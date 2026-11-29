@@ -1,19 +1,19 @@
 {
-  "date": "Nov 28, 2026",
-  "day": "Saturday",
-  "fetchedAtET": "Saturday, Nov 28, 2026 at 8:05 AM ET",
+  "date": "Nov 29, 2026",
+  "day": "Sunday",
+  "fetchedAtET": "Sunday, Nov 29, 2026 at 2:28 PM ET",
   "source": "Banque de la République d'Haïti (BRH)",
   "sourceUrl": "https://www.brh.ht/taux-du-jour/",
-  "updatedAt": "2026-11-28T13:05:17.345Z",
-  "liveScraped": true,
-  "lastTweetedDate": "Nov 28, 2026",
-  "lastTweetId": "2126663723519742106",
+  "updatedAt": "2026-11-29T19:28:13.386Z",
+  "liveScraped": false,
+  "lastTweetedDate": "Nov 29, 2026",
+  "lastTweetId": "2127122542062399603",
   "status": {
-    "isFresh": true,
-    "badge": "fresh",
+    "isFresh": false,
+    "badge": "bulletin",
     "labels": {
-      "en": "Live BRH Publication",
-      "ht": "Piblikasyon BRH an Dirèk"
+      "en": "Latest Bulletin (Weekend/Holiday)",
+      "ht": "Dènye Bilten (Wikenn/Ferye)"
     }
   },
   "reference": {
