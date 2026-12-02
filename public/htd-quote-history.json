@@ -989,14 +989,14 @@
   },
   {
     "date": "Dec 2, 2026",
-    "updatedAt": "2026-12-02T09:15:28.833Z",
-    "reference": 130.8406,
+    "updatedAt": "2026-12-02T12:49:16.576Z",
+    "reference": 130.8014,
     "usdPerHtd": 0.0382,
     "banking": {
-      "buy": 130.6343,
-      "sell": 131.759,
-      "spread": 1.1247,
-      "spreadPct": 0.85
+      "buy": 130.5689,
+      "sell": 131.7201,
+      "spread": 1.1512,
+      "spreadPct": 0.87
     },
     "informal": {
       "buy": 131.15,
@@ -1004,6 +1004,6 @@
       "spread": 4.85,
       "spreadPct": 3.57
     },
-    "spreadRatio": 4.3
+    "spreadRatio": 4.2
   }
 ]
