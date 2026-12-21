@@ -66,7 +66,9 @@ class DashboardScreen extends StatelessWidget {
     final wallet = context.read<WalletState>();
     final result = await showBuySheet(context, maxBalance: wallet.balance);
     if (result == null || !context.mounted) return;
-    final receipt = wallet.applyBuy(result.htdAmount, method: result.method);
+    final receipt = (result.method == 'MonCash transfer' && wallet.hasMoncashGateway)
+        ? await wallet.buyViaMonCash(result.htdAmount, method: result.method)
+        : wallet.applyBuy(result.htdAmount, method: result.method);
     if (!context.mounted) return;
     await showReceiptDialog(context, receipt: receipt);
   }
@@ -76,11 +78,17 @@ class DashboardScreen extends StatelessWidget {
     final result = await showSellSheet(context, maxBalance: wallet.balance);
     if (result == null || !context.mounted) return;
     if (!await _requireOutflowAuth(context) || !context.mounted) return;
-    final receipt = wallet.applySell(
-      htdAmount: result.htdAmount,
-      msisdn: result.msisdn,
-      channel: result.channel,
-    );
+    final receipt = (result.channel == 'MonCash wallet' && wallet.hasMoncashGateway)
+        ? await wallet.sellViaMonCash(
+            htdAmount: result.htdAmount,
+            msisdn: result.msisdn,
+            channel: result.channel,
+          )
+        : wallet.applySell(
+            htdAmount: result.htdAmount,
+            msisdn: result.msisdn,
+            channel: result.channel,
+          );
     if (!context.mounted) return;
     await showReceiptDialog(context, receipt: receipt);
   }

@@ -7,6 +7,7 @@ import 'package:flutter/services.dart' show HapticFeedback, rootBundle;
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:haitiandollar/services/moncash_gateway_service.dart';
 import 'package:haitiandollar/services/settlement_sound.dart';
 import 'package:haitiandollar/services/pin_auth_service.dart';
 
@@ -33,6 +34,14 @@ const double kP2pFeeRate = 0.0;
 /// this build are simulated. Flip to `false` once the ERC-4337 settlement
 /// service is live on Base mainnet; every receipt then reports a real hash.
 const bool kSandboxSettlement = true;
+
+/// Optional settlement server endpoint configured at build time via
+/// `--dart-define=SETTLEMENT_API_URL=https://...`.
+const String kSettlementApiUrl = String.fromEnvironment('SETTLEMENT_API_URL');
+
+/// Optional settlement server API key configured at build time via
+/// `--dart-define=SETTLEMENT_API_KEY=...`.
+const String kSettlementApiKey = String.fromEnvironment('SETTLEMENT_API_KEY');
 
 /// Pilot guardrails from the whitepaper's Phase 1 (closed-loop Port-au-Prince).
 const double kPilotReserveFloorHtg = 400000;
@@ -272,18 +281,35 @@ class WalletState extends ChangeNotifier {
     bool? initialOutdoor,
     bool? initialAudio,
     PinAuthService? pinAuthService,
+    MoncashGatewayService? moncashGateway,
   }) : _balance = openingBalance,
        _currentLocale = initialLocale ?? 'ht',
        _isBalanceMasked = initialMasked ?? true,
        _isOutdoorMode = initialOutdoor ?? false,
        _isAudioEnabled = initialAudio ?? true,
        pinAuth = pinAuthService ?? PinAuthService(),
+       _moncashGateway =
+           moncashGateway ??
+           (kSettlementApiUrl.isNotEmpty
+               ? MoncashGatewayService(
+                   baseUrl: kSettlementApiUrl,
+                   apiKey: kSettlementApiKey.isNotEmpty
+                       ? kSettlementApiKey
+                       : null,
+                 )
+               : null),
        _htgPerUsd = kOfflineBaselineHtgPerUsd {
     _hydrateState();
   }
 
   /// Local PIN security & authentication service.
   final PinAuthService pinAuth;
+
+  /// Optional MonCash settlement backend client.
+  final MoncashGatewayService? _moncashGateway;
+
+  /// Whether a MonCash settlement gateway client is wired for this build.
+  bool get hasMoncashGateway => _moncashGateway != null;
 
   bool _isDuressActive = false;
   bool get isDuressActive => _isDuressActive;
@@ -904,6 +930,36 @@ class WalletState extends ChangeNotifier {
     );
   }
 
+  /// Initiates a MonCash deposit via [_moncashGateway] (when configured) and
+  /// records the settled receipt. Falls back to [applyBuy] when no gateway is
+  /// configured.
+  Future<TxnReceipt> buyViaMonCash(
+    double htdAmount, {
+    String method = 'MonCash transfer',
+    String? phone,
+  }) async {
+    final amount = _requirePositive(htdAmount);
+    final gateway = _moncashGateway;
+    if (gateway == null) {
+      return applyBuy(amount, method: method);
+    }
+    final response = await gateway.createDeposit(
+      htdAmount: amount,
+      userAddress: walletAddress,
+      phone: phone,
+      idempotencyKey: 'dep-${DateTime.now().microsecondsSinceEpoch}',
+    );
+    _balance += response.htdAmount;
+    return _record(
+      kind: TxnKind.buy,
+      title: 'Deposit confirmed',
+      htdAmount: response.htdAmount,
+      counterparty: sanitizeText('$method · ${response.orderId}', maxLength: 48),
+      isLive: !response.isSimulated && _settlesLive,
+      txHashOverride: response.orderId,
+    );
+  }
+
   /// Burns HTD for a cash-out and returns its receipt, including the 3% fee.
   TxnReceipt applySell({
     required double htdAmount,
@@ -920,6 +976,37 @@ class WalletState extends ChangeNotifier {
       counterparty: maskMsisdn(sanitizeText(msisdn, maxLength: 24)),
       feeHtd: fee,
       isLive: _settlesLive,
+    );
+  }
+
+  /// Redeems HTD through [_moncashGateway] (when configured) and records the
+  /// withdrawal receipt. Falls back to [applySell] when no gateway is configured.
+  Future<TxnReceipt> sellViaMonCash({
+    required double htdAmount,
+    required String msisdn,
+    String channel = 'MonCash wallet',
+  }) async {
+    final amount = _requireSpendable(htdAmount);
+    final gateway = _moncashGateway;
+    if (gateway == null) {
+      return applySell(htdAmount: amount, msisdn: msisdn, channel: channel);
+    }
+    final response = await gateway.createCashOut(
+      htdAmount: amount,
+      phone: msisdn,
+      userAddress: walletAddress,
+      idempotencyKey: 'wth-${DateTime.now().microsecondsSinceEpoch}',
+    );
+    final fee = bridgeFeeFor(amount);
+    _balance -= amount;
+    return _record(
+      kind: TxnKind.sell,
+      title: 'Cash-out to $channel',
+      htdAmount: amount,
+      counterparty: maskMsisdn(sanitizeText(msisdn, maxLength: 24)),
+      feeHtd: fee,
+      isLive: !response.isSimulated && _settlesLive,
+      txHashOverride: response.moncashTxId,
     );
   }
 
@@ -1014,13 +1101,16 @@ class WalletState extends ChangeNotifier {
     required bool isLive,
     double feeHtd = 0,
     String? loanId,
+    String? txHashOverride,
   }) {
     final receipt = TxnReceipt(
       kind: kind,
       title: title,
       htdAmount: htdAmount,
       timestamp: DateTime.now(),
-      txHash: _mockTxHash(),
+      txHash: (txHashOverride != null && txHashOverride.isNotEmpty)
+          ? txHashOverride
+          : _mockTxHash(),
       counterparty: counterparty.isEmpty ? '—' : counterparty,
       isLive: isLive,
       feeHtd: feeHtd,

@@ -1,10 +1,24 @@
 import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:haitiandollar/models/wallet_state.dart';
 import 'package:haitiandollar/services/moncash_gateway_service.dart';
+import 'package:haitiandollar/services/settlement_sound.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    SettlementSound.instance.playOverride = () async {};
+  });
+
+  tearDown(() {
+    SettlementSound.instance.playOverride = null;
+  });
+
   group('MoncashGatewayService Tests', () {
     test('createDeposit parses HTTP 200 response correctly', () async {
       final mockClient = MockClient((request) async {
@@ -87,6 +101,54 @@ void main() {
       final wth = await service.createCashOut(htdAmount: 20.0, phone: '37000000');
       expect(wth.isSimulated, isTrue);
       expect(wth.netHtg, 97); // 100 HTG - 3%
+    });
+
+    test('WalletState buyViaMonCash and sellViaMonCash route through gateway and update ledger', () async {
+      final mockClient = MockClient((request) async {
+        if (request.url.path == '/api/v1/deposits/create') {
+          return http.Response(
+            jsonEncode({
+              'orderId': 'HTD-DEP-TEST-1',
+              'htdAmount': 40.0,
+              'htgAmount': 200,
+              'redirectUrl': 'https://sandbox.moncashbutton.digicelgroup.com/pay?token=abc',
+              'paymentToken': 'abc',
+              'simulated': true,
+            }),
+            200,
+            headers: {'content-type': 'application/json'},
+          );
+        }
+        return http.Response(
+          jsonEncode({
+            'withdrawalId': 'HTD-WTH-TEST-1',
+            'htdAmount': 20.0,
+            'netHtg': 97,
+            'feeHtg': 3.0,
+            'moncashTxId': 'MC-TXN-TEST-99',
+            'simulated': true,
+          }),
+          200,
+          headers: {'content-type': 'application/json'},
+        );
+      });
+
+      final gateway = MoncashGatewayService(
+        baseUrl: 'http://localhost:4000',
+        httpClient: mockClient,
+      );
+      final wallet = WalletState(openingBalance: 100.0, moncashGateway: gateway);
+      expect(wallet.hasMoncashGateway, isTrue);
+
+      final buyReceipt = await wallet.buyViaMonCash(40.0);
+      expect(wallet.balance, 140.0);
+      expect(buyReceipt.txHash, 'HTD-DEP-TEST-1');
+
+      final sellReceipt = await wallet.sellViaMonCash(htdAmount: 20.0, msisdn: '37123456');
+      expect(wallet.balance, 120.0);
+      expect(sellReceipt.txHash, 'MC-TXN-TEST-99');
+      expect(sellReceipt.feeHtd, closeTo(0.6, 1e-9));
+      expect(wallet.ledger.length, 2);
     });
   });
 }

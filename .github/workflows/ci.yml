@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'htd-quote.json'
+      - 'htd-quote-history.json'
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scripts-and-server:
+    name: BRH Scripts & Settlement Server
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: 'npm'
+
+      - name: Install & test BRH rate scripts
+        run: |
+          npm ci --no-audit --no-fund
+          npm test
+
+      - name: Install & test MonCash settlement server
+        working-directory: server
+        run: |
+          npm ci --no-audit --no-fund
+          npm test
+
+  flutter-app:
+    name: Flutter Analyze & Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies, analyze & test
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test
