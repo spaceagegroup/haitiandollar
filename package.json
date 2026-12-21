@@ -1,7 +1,8 @@
 {
   "scripts": {
     "fetch-rates": "node scripts/fetch-brh-direct.js",
-    "post-to-x": "node scripts/post-to-x.js"
+    "post-to-x": "node scripts/post-to-x.js",
+    "test": "node --test scripts/test/*.test.js"
   },
   "dependencies": {
     "cheerio": "^1.2.0",
