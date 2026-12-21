@@ -5,6 +5,13 @@
     "ignore": [
       "firebase.json",
       "**/.*",
+      "**/.*/**",
+      ".git/**",
+      ".github/**",
+      ".dart_tool/**",
+      ".firebase/**",
+      ".idea/**",
+      ".vscode/**",
       "**/node_modules/**",
       "android/**",
       "ios/**",
