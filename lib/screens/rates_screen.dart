@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -17,7 +17,9 @@ class RatesScreen extends StatefulWidget {
 }
 
 class _RatesScreenState extends State<RatesScreen> {
-  final TextEditingController _htdController = TextEditingController(text: '100');
+  final TextEditingController _htdController = TextEditingController(
+    text: '100',
+  );
   final TextEditingController _htgController = TextEditingController();
   final TextEditingController _usdController = TextEditingController();
 
@@ -43,7 +45,8 @@ class _RatesScreenState extends State<RatesScreen> {
     if (_isConverting) return;
     _isConverting = true;
     final wallet = context.read<WalletState>();
-    final htd = double.tryParse(_htdController.text.replaceAll(',', '').trim()) ?? 0.0;
+    final htd =
+        double.tryParse(_htdController.text.replaceAll(',', '').trim()) ?? 0.0;
     final htg = htd * kHtgPerHtd;
     final usd = wallet.usdFor(htd);
 
@@ -56,9 +59,10 @@ class _RatesScreenState extends State<RatesScreen> {
     if (_isConverting) return;
     _isConverting = true;
     final wallet = context.read<WalletState>();
-    final htg = double.tryParse(_htgController.text.replaceAll(',', '').trim()) ?? 0.0;
+    final htg =
+        double.tryParse(_htgController.text.replaceAll(',', '').trim()) ?? 0.0;
     final htd = htg / kHtgPerHtd;
-    final usd = htg / wallet.brhRate;
+    final usd = wallet.brhRate > 0 ? htg / wallet.brhRate : 0.0;
 
     _htdController.text = htd > 0 ? formatAmount(htd, decimals: 2) : '';
     _usdController.text = usd > 0 ? usd.toStringAsFixed(2) : '';
@@ -69,7 +73,8 @@ class _RatesScreenState extends State<RatesScreen> {
     if (_isConverting) return;
     _isConverting = true;
     final wallet = context.read<WalletState>();
-    final usd = double.tryParse(_usdController.text.replaceAll(',', '').trim()) ?? 0.0;
+    final usd =
+        double.tryParse(_usdController.text.replaceAll(',', '').trim()) ?? 0.0;
     final htg = usd * wallet.brhRate;
     final htd = htg / kHtgPerHtd;
 
@@ -88,9 +93,9 @@ class _RatesScreenState extends State<RatesScreen> {
     if (await canLaunchUrl(url)) {
       await launchUrl(url, mode: LaunchMode.externalApplication);
     } else if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not open rates URL')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Could not open rates URL')));
     }
   }
 
@@ -100,6 +105,14 @@ class _RatesScreenState extends State<RatesScreen> {
     final brhRate = wallet.brhRate;
     final htdInUsd = wallet.usdFor(1.0);
     final usdInHtd = brhRate / kHtgPerHtd;
+    final bankingSell = wallet.bankingSellHtg ?? (brhRate * 1.018);
+    final bankingSpreadLabel = wallet.bankingSpreadPct != null
+        ? '${wallet.bankingSpreadPct!.toStringAsFixed(2)}% Spread'
+        : '+1.8% Spread (Est.)';
+    final informalSell = wallet.informalSellHtg ?? (brhRate * 1.038);
+    final informalSpreadLabel = wallet.informalSpreadPct != null
+        ? '${wallet.informalSpreadPct!.toStringAsFixed(2)}% Spread'
+        : '+3.8% Spread (Est.)';
 
     return Scaffold(
       backgroundColor: const Color(0xFF0A0A0A),
@@ -107,7 +120,11 @@ class _RatesScreenState extends State<RatesScreen> {
         backgroundColor: const Color(0xFF0A0A0A),
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20, color: Colors.white),
+          icon: const Icon(
+            Icons.arrow_back_ios_new_rounded,
+            size: 20,
+            color: Colors.white,
+          ),
           onPressed: () => Navigator.of(context).pop(),
           tooltip: 'Back',
         ),
@@ -425,10 +442,22 @@ class _RatesScreenState extends State<RatesScreen> {
                     spacing: 8,
                     runSpacing: 8,
                     children: [
-                      _PresetChip(label: '25 HTD', onTap: () => _setPresetHtd(25)),
-                      _PresetChip(label: '100 HTD', onTap: () => _setPresetHtd(100)),
-                      _PresetChip(label: '500 HTD', onTap: () => _setPresetHtd(500)),
-                      _PresetChip(label: '1,000 HTD', onTap: () => _setPresetHtd(1000)),
+                      _PresetChip(
+                        label: '25 HTD',
+                        onTap: () => _setPresetHtd(25),
+                      ),
+                      _PresetChip(
+                        label: '100 HTD',
+                        onTap: () => _setPresetHtd(100),
+                      ),
+                      _PresetChip(
+                        label: '500 HTD',
+                        onTap: () => _setPresetHtd(500),
+                      ),
+                      _PresetChip(
+                        label: '1,000 HTD',
+                        onTap: () => _setPresetHtd(1000),
+                      ),
                     ],
                   ),
                 ],
@@ -449,7 +478,11 @@ class _RatesScreenState extends State<RatesScreen> {
                 children: [
                   const Row(
                     children: [
-                      Icon(Icons.analytics_outlined, size: 16, color: Colors.white70),
+                      Icon(
+                        Icons.analytics_outlined,
+                        size: 16,
+                        color: Colors.white70,
+                      ),
                       SizedBox(width: 8),
                       Expanded(
                         child: Text(
@@ -475,18 +508,24 @@ class _RatesScreenState extends State<RatesScreen> {
                   ),
                   const Divider(color: Colors.white12, height: 18),
                   _RateRow(
-                    label: 'Commercial Bank Acquisition',
-                    rateText: '${(brhRate * 1.018).toStringAsFixed(2)} HTG',
-                    usdHtd: '${((brhRate * 1.018) / 5.0).toStringAsFixed(2)} HTD',
-                    tag: '+1.8% Spread',
+                    label: wallet.bankingSellHtg != null
+                        ? 'Commercial Banking Market'
+                        : 'Commercial Bank Acquisition',
+                    rateText: '${bankingSell.toStringAsFixed(2)} HTG',
+                    usdHtd:
+                        '${(bankingSell / kHtgPerHtd).toStringAsFixed(2)} HTD',
+                    tag: bankingSpreadLabel,
                     tagColor: Colors.white38,
                   ),
                   const Divider(color: Colors.white12, height: 18),
                   _RateRow(
-                    label: 'Informal Cash Market (Est.)',
-                    rateText: '${(brhRate * 1.038).toStringAsFixed(2)} HTG',
-                    usdHtd: '${((brhRate * 1.038) / 5.0).toStringAsFixed(2)} HTD',
-                    tag: '+3.8% Spread',
+                    label: wallet.informalSellHtg != null
+                        ? 'Informal Cash Market (BRH)'
+                        : 'Informal Cash Market (Est.)',
+                    rateText: '${informalSell.toStringAsFixed(2)} HTG',
+                    usdHtd:
+                        '${(informalSell / kHtgPerHtd).toStringAsFixed(2)} HTD',
+                    tag: informalSpreadLabel,
                     tagColor: const Color(0xFFFCC419),
                   ),
                   const Divider(color: Colors.white12, height: 18),
@@ -546,7 +585,10 @@ class _RatesScreenState extends State<RatesScreen> {
                       icon: const Icon(Icons.open_in_new_rounded, size: 16),
                       label: const Text(
                         'Verify on haitiandollar.com / BRH',
-                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                   ),
@@ -613,7 +655,9 @@ class _CurrencyInputField extends StatelessWidget {
               Expanded(
                 child: TextField(
                   controller: controller,
-                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
                   inputFormatters: [
                     FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*')),
                   ],
@@ -626,7 +670,10 @@ class _CurrencyInputField extends StatelessWidget {
                   decoration: const InputDecoration(
                     border: InputBorder.none,
                     isDense: true,
-                    contentPadding: EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+                    contentPadding: EdgeInsets.symmetric(
+                      vertical: 12,
+                      horizontal: 8,
+                    ),
                   ),
                   onChanged: onChanged,
                 ),

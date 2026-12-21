@@ -1,5 +1,6 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:haitiandollar/services/pin_auth_service.dart';
 import 'package:haitiandollar/theme/htd_theme.dart';
@@ -255,7 +256,9 @@ class _PinKeypadSheetState extends State<PinKeypadSheet> {
               width: 38,
               height: 4,
               decoration: BoxDecoration(
-                color: isSun ? kSunSecondaryText.withValues(alpha: 0.3) : Colors.white24,
+                color: isSun
+                    ? kSunSecondaryText.withValues(alpha: 0.3)
+                    : Colors.white24,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),

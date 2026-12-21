@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../utils/qr_payload.dart';
@@ -55,57 +55,62 @@ class _ScannerScreenState extends State<ScannerScreen> {
 
   Future<void> _showManualEntryDialog() async {
     final textController = TextEditingController();
-    final result = await showDialog<String>(
-      context: context,
-      builder: (dialogCtx) => AlertDialog(
-        backgroundColor: const Color(0xFF1E1E1E),
-        title: const Text(
-          'Paste or Enter QR Payload',
-          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const Text(
-              'For testing or environments without a camera:',
-              style: TextStyle(fontSize: 12, color: Colors.white70),
-            ),
-            const SizedBox(height: 10),
-            TextField(
-              controller: textController,
-              decoration: const InputDecoration(
-                hintText: 'htd:0x... or 0x...',
-                border: OutlineInputBorder(),
-                isDense: true,
+    String? result;
+    try {
+      result = await showDialog<String>(
+        context: context,
+        builder: (dialogCtx) => AlertDialog(
+          backgroundColor: const Color(0xFF1E1E1E),
+          title: const Text(
+            'Paste or Enter QR Payload',
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Text(
+                'For testing or environments without a camera:',
+                style: TextStyle(fontSize: 12, color: Colors.white70),
               ),
-              style: const TextStyle(fontSize: 12.5),
+              const SizedBox(height: 10),
+              TextField(
+                controller: textController,
+                decoration: const InputDecoration(
+                  hintText: 'htd:0x... or 0x...',
+                  border: OutlineInputBorder(),
+                  isDense: true,
+                ),
+                style: const TextStyle(fontSize: 12.5),
+              ),
+              const SizedBox(height: 12),
+              OutlinedButton(
+                onPressed: () {
+                  textController.text = 'htd:0x71C8394A84e52514d7a9bA7879e604f323B049B2?amount=25.00&ref=DEMO-101';
+                },
+                child: const Text('Use Sample Invoice (H\$ 25.00)'),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogCtx).pop(),
+              child: const Text('Cancel'),
             ),
-            const SizedBox(height: 12),
-            OutlinedButton(
-              onPressed: () {
-                textController.text = 'htd:0x71C8394A84e52514d7a9bA7879e604f323B049B2?amount=25.00&ref=DEMO-101';
-              },
-              child: const Text('Use Sample Invoice (H\$ 25.00)'),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFFFCC419),
+                foregroundColor: Colors.black,
+              ),
+              onPressed: () => Navigator.of(dialogCtx).pop(textController.text),
+              child: const Text('Confirm'),
             ),
           ],
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogCtx).pop(),
-            child: const Text('Cancel'),
-          ),
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFFCC419),
-              foregroundColor: Colors.black,
-            ),
-            onPressed: () => Navigator.of(dialogCtx).pop(textController.text),
-            child: const Text('Confirm'),
-          ),
-        ],
-      ),
-    );
+      );
+    } finally {
+      textController.dispose();
+    }
 
     if (result != null && result.isNotEmpty && mounted) {
       final payload = QrPayload.decode(result);

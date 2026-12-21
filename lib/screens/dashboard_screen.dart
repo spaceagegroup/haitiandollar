@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../models/wallet_state.dart';
@@ -9,7 +9,6 @@ import '../widgets/loan_sheet.dart';
 import '../widgets/receipt_dialog.dart';
 import '../widgets/sell_sheet.dart';
 import '../widgets/send_sheet.dart';
-
 
 import '../widgets/pin_keypad_sheet.dart';
 
@@ -38,6 +37,29 @@ class DashboardScreen extends StatelessWidget {
       onDuressDetected: (_) => wallet.activateDuressMode(),
     );
     return authenticated == true;
+  }
+
+  Future<void> _managePin(
+    BuildContext context,
+    WalletState wallet,
+    String loc,
+  ) async {
+    if (wallet.pinAuth.isPinSet) {
+      final verified = await PinKeypadSheet.show(
+        context,
+        authService: wallet.pinAuth,
+        locale: loc,
+        isSettingNewPin: false,
+        onDuressDetected: (_) => wallet.activateDuressMode(),
+      );
+      if (verified != true || !context.mounted || wallet.isDuressActive) return;
+    }
+    await PinKeypadSheet.show(
+      context,
+      authService: wallet.pinAuth,
+      locale: loc,
+      isSettingNewPin: true,
+    );
   }
 
   Future<void> _buy(BuildContext context) async {
@@ -133,98 +155,105 @@ class DashboardScreen extends StatelessWidget {
             color: isSun ? kSunYellowText : const Color(0xFFFCC419),
             backgroundColor: isSun ? kSunCardSurface : const Color(0xFF141414),
             child: ListView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.fromLTRB(16, 10, 16, 28),
-            children: [
-            _Header(
-              onSwitchShell: () => wallet.setMode(
-                mode == AppMode.consumer ? AppMode.kiosk : AppMode.consumer,
-              ),
-              onScan: () => _scanAndPay(context),
-              currentLocale: loc,
-              onSelectLocale: (lang) {
-                if (lang == '__debug_toggle_theme__') {
-                  wallet.toggleOutdoorMode();
-                } else if (lang == '__manage_pin__') {
-                  PinKeypadSheet.show(
-                    context,
-                    authService: wallet.pinAuth,
-                    locale: loc,
-                    isSettingNewPin: true,
-                  );
-                } else {
-                  wallet.setLocale(lang);
-                }
-              },
-              isOutdoorMode: wallet.isOutdoorMode,
-              onToggleOutdoorMode: () => wallet.toggleOutdoorMode(),
-            ),
-            const SizedBox(height: 18),
-            _BalanceCard(
-              balance: wallet.balance,
-              htgValue: wallet.htgFor(wallet.balance),
-              usdValue: wallet.usdFor(wallet.balance),
-              isMasked: wallet.isBalanceMasked,
-              onToggleMask: () => wallet.toggleBalanceMask(),
-              locale: loc,
-            ),
-            const SizedBox(height: 12),
-            _RateBar(wallet: wallet),
-            const SizedBox(height: 20),
-            Row(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: const EdgeInsets.fromLTRB(16, 10, 16, 28),
               children: [
-                Expanded(
-                  child: _Action(
-                    icon: Icons.add_circle_outline,
-                    label: AppStrings.get('buy_action', loc),
-                    detail: loc == 'ht' ? 'Depo kach' : (loc == 'fr' ? 'Dépôt cash' : 'Cash-in'),
-                    onTap: () => _buy(context),
+                _Header(
+                  onSwitchShell: () => wallet.setMode(
+                    mode == AppMode.consumer ? AppMode.kiosk : AppMode.consumer,
                   ),
+                  onScan: () => _scanAndPay(context),
+                  currentLocale: loc,
+                  onSelectLocale: (lang) {
+                    if (lang == '__debug_toggle_theme__') {
+                      wallet.toggleOutdoorMode();
+                    } else if (lang == '__manage_pin__') {
+                      _managePin(context, wallet, loc);
+                    } else {
+                      wallet.setLocale(lang);
+                    }
+                  },
+                  isOutdoorMode: wallet.isOutdoorMode,
+                  onToggleOutdoorMode: () => wallet.toggleOutdoorMode(),
                 ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: _Action(
-                    icon: Icons.arrow_upward_rounded,
-                    label: AppStrings.get('cashout_action', loc),
-                    detail: loc == 'ht' ? 'Pasrèl 3%' : (loc == 'fr' ? 'Pont 3%' : '3% bridge'),
-                    onTap: () => _sell(context),
-                  ),
+                const SizedBox(height: 18),
+                _BalanceCard(
+                  balance: wallet.balance,
+                  htgValue: wallet.htgFor(wallet.balance),
+                  usdValue: wallet.usdFor(wallet.balance),
+                  isMasked: wallet.isBalanceMasked,
+                  onToggleMask: () => wallet.toggleBalanceMask(),
+                  locale: loc,
                 ),
+                const SizedBox(height: 12),
+                _RateBar(wallet: wallet),
+                const SizedBox(height: 20),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _Action(
+                        icon: Icons.add_circle_outline,
+                        label: AppStrings.get('buy_action', loc),
+                        detail: loc == 'ht'
+                            ? 'Depo kach'
+                            : (loc == 'fr' ? 'Dépôt cash' : 'Cash-in'),
+                        onTap: () => _buy(context),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: _Action(
+                        icon: Icons.arrow_upward_rounded,
+                        label: AppStrings.get('cashout_action', loc),
+                        detail: loc == 'ht'
+                            ? 'Pasrèl 3%'
+                            : (loc == 'fr' ? 'Pont 3%' : '3% bridge'),
+                        onTap: () => _sell(context),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _Action(
+                        icon: Icons.send_rounded,
+                        label: AppStrings.get('send_action', loc),
+                        detail: loc == 'ht'
+                            ? 'Gratis, pa nimewo'
+                            : (loc == 'fr'
+                                  ? 'Gratuit, par tél'
+                                  : 'Free, by phone'),
+                        onTap: () => _send(context),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: _Action(
+                        icon: Icons.account_balance_outlined,
+                        label: AppStrings.get('repay_loan_action', loc),
+                        detail: loc == 'ht'
+                            ? 'Mikwofinans'
+                            : (loc == 'fr'
+                                  ? 'Microfinance'
+                                  : 'via institution'),
+                        onTap: () => _repayLoan(context),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 24),
+                _Activity(ledger: wallet.ledger, locale: loc),
+                const SizedBox(height: 24),
+                const _Disclaimer(),
               ],
             ),
-            const SizedBox(height: 10),
-            Row(
-              children: [
-                Expanded(
-                  child: _Action(
-                    icon: Icons.send_rounded,
-                    label: AppStrings.get('send_action', loc),
-                    detail: loc == 'ht' ? 'Gratis, pa nimewo' : (loc == 'fr' ? 'Gratuit, par tél' : 'Free, by phone'),
-                    onTap: () => _send(context),
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: _Action(
-                    icon: Icons.account_balance_outlined,
-                    label: AppStrings.get('repay_loan_action', loc),
-                    detail: loc == 'ht' ? 'Mikwofinans' : (loc == 'fr' ? 'Microfinance' : 'via institution'),
-                    onTap: () => _repayLoan(context),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 24),
-            _Activity(ledger: wallet.ledger, locale: loc),
-            const SizedBox(height: 24),
-            const _Disclaimer(),
-          ],
+          ),
         ),
       ),
-    ),
-  ),
-);
-}
+    );
+  }
 }
 
 class _Header extends StatelessWidget {
@@ -323,7 +352,9 @@ class _Header extends StatelessWidget {
                   : Colors.white.withValues(alpha: 0.08),
               borderRadius: BorderRadius.circular(8),
               border: Border.all(
-                color: isSun ? kSunBorder : Colors.white.withValues(alpha: 0.12),
+                color: isSun
+                    ? kSunBorder
+                    : Colors.white.withValues(alpha: 0.12),
                 width: isSun ? 1.5 : 1.0,
               ),
             ),
@@ -347,7 +378,10 @@ class _Header extends StatelessWidget {
             ),
           ),
           itemBuilder: (_) => [
-            const PopupMenuItem(value: 'ht', child: Text('🇭🇹 Kreyòl (Ayisyen)')),
+            const PopupMenuItem(
+              value: 'ht',
+              child: Text('🇭🇹 Kreyòl (Ayisyen)'),
+            ),
             const PopupMenuItem(value: 'fr', child: Text('🇫🇷 Français')),
             const PopupMenuItem(value: 'en', child: Text('🇺🇸 English')),
             const PopupMenuDivider(),
@@ -464,7 +498,10 @@ class _BalanceCard extends StatelessWidget {
                 onTap: onToggleMask,
                 borderRadius: BorderRadius.circular(12),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 4,
+                    vertical: 2,
+                  ),
                   child: Row(
                     children: [
                       Icon(
@@ -555,7 +592,6 @@ class _Chip extends StatelessWidget {
   }
 }
 
-
 class _RateBar extends StatelessWidget {
   const _RateBar({required this.wallet});
 
@@ -576,7 +612,9 @@ class _RateBar extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           decoration: BoxDecoration(
-            color: isSun ? kSunCardSurface : Colors.white.withValues(alpha: 0.03),
+            color: isSun
+                ? kSunCardSurface
+                : Colors.white.withValues(alpha: 0.03),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
               color: isSun ? kSunBorder : Colors.white.withValues(alpha: 0.10),
@@ -590,7 +628,9 @@ class _RateBar extends StatelessWidget {
                 children: [
                   CircleAvatar(
                     radius: 4,
-                    backgroundColor: isSun ? kSunSuccess : const Color(0xFF22C55E),
+                    backgroundColor: isSun
+                        ? kSunSuccess
+                        : const Color(0xFF22C55E),
                   ),
                   const SizedBox(width: 8),
                   // Expanded so a larger accessibility font scale ellipsises the
@@ -606,14 +646,18 @@ class _RateBar extends StatelessWidget {
                     ),
                   ),
                   GestureDetector(
-                    onTap: wallet.isRefreshing ? null : () => wallet.refreshRates(),
+                    onTap: wallet.isRefreshing
+                        ? null
+                        : () => wallet.refreshRates(),
                     child: wallet.isRefreshing
                         ? const Padding(
                             padding: EdgeInsets.symmetric(horizontal: 4),
                             child: SizedBox(
                               width: 11,
                               height: 11,
-                              child: CircularProgressIndicator(strokeWidth: 1.5),
+                              child: CircularProgressIndicator(
+                                strokeWidth: 1.5,
+                              ),
                             ),
                           )
                         : Padding(
@@ -636,7 +680,9 @@ class _RateBar extends StatelessWidget {
                           fontSize: 11,
                           fontWeight: FontWeight.bold,
                           fontFamily: 'monospace',
-                          color: isSun ? kSunYellowText : const Color(0xFFFCC419),
+                          color: isSun
+                              ? kSunYellowText
+                              : const Color(0xFFFCC419),
                         ),
                       ),
                     ),
@@ -667,15 +713,22 @@ class _RateBar extends StatelessWidget {
                     ),
                     borderRadius: BorderRadius.circular(4),
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 4,
+                        vertical: 2,
+                      ),
                       child: Text(
                         'Verify official rates →',
                         style: TextStyle(
                           fontSize: 10,
-                          color: isSun ? kSunYellowText : const Color(0xFFFCC419),
+                          color: isSun
+                              ? kSunYellowText
+                              : const Color(0xFFFCC419),
                           fontWeight: FontWeight.w600,
                           decoration: TextDecoration.underline,
-                          decorationColor: isSun ? kSunYellowText : const Color(0xFFFCC419),
+                          decorationColor: isSun
+                              ? kSunYellowText
+                              : const Color(0xFFFCC419),
                         ),
                       ),
                     ),
@@ -733,7 +786,9 @@ class _Action extends StatelessWidget {
                   color: isSun
                       ? kBrandYellow.withValues(alpha: 0.22)
                       : const Color(0xFFFCC419).withValues(alpha: 0.12),
-                  border: isSun ? Border.all(color: kSunBorder, width: 1.0) : null,
+                  border: isSun
+                      ? Border.all(color: kSunBorder, width: 1.0)
+                      : null,
                 ),
                 child: Icon(
                   icon,
@@ -810,7 +865,9 @@ class _Activity extends StatelessWidget {
               color: isSun ? kSunCardSurface : Colors.transparent,
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: isSun ? kSunBorder : Colors.white.withValues(alpha: 0.08),
+                color: isSun
+                    ? kSunBorder
+                    : Colors.white.withValues(alpha: 0.08),
                 width: isSun ? 1.5 : 1.0,
                 style: BorderStyle.solid,
               ),
@@ -862,75 +919,84 @@ class _LedgerTile extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 4),
-      child: Row(
-        children: [
-          Container(
-            width: 36,
-            height: 36,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: isSun
-                  ? Colors.black.withValues(alpha: 0.06)
-                  : Colors.white.withValues(alpha: 0.05),
-              border: isSun ? Border.all(color: kSunBorder, width: 1.0) : null,
-            ),
-            child: Icon(
-              _icon,
-              size: 16,
-              color: isSun ? kSunHeaderText : Colors.white70,
-            ),
-          ),
-          const SizedBox(width: 11),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  receipt.title,
-                  style: TextStyle(
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w600,
-                    color: isSun ? kSunHeaderText : Colors.white,
-                  ),
-                  overflow: TextOverflow.ellipsis,
-                ),
-                const SizedBox(height: 1),
-                Text(
-                  '${receipt.counterparty} · ${receipt.formattedTimestamp}',
-                  style: TextStyle(
-                    fontSize: 10,
-                    color: isSun ? kSunSecondaryText : Colors.white38,
-                  ),
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: 8),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(10),
+        onTap: () => showReceiptDialog(context, receipt: receipt),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 2),
+          child: Row(
             children: [
-              Text(
-                '${isCredit ? '+' : '−'}${formatHtd(receipt.htdAmount)}',
-                style: TextStyle(
-                  fontSize: 12.5,
-                  fontWeight: FontWeight.w700,
-                  color: isCredit
-                      ? (isSun ? kSunSuccess : const Color(0xFF51CF66))
-                      : (isSun ? kSunHeaderText : const Color(0xFFFFFBF0)),
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: isSun
+                      ? Colors.black.withValues(alpha: 0.06)
+                      : Colors.white.withValues(alpha: 0.05),
+                  border: isSun
+                      ? Border.all(color: kSunBorder, width: 1.0)
+                      : null,
+                ),
+                child: Icon(
+                  _icon,
+                  size: 16,
+                  color: isSun ? kSunHeaderText : Colors.white70,
                 ),
               ),
-              const SizedBox(height: 1),
-              Text(
-                receipt.isLive ? 'on-chain' : 'sandbox',
-                style: TextStyle(
-                  fontSize: 9,
-                  color: isSun ? kSunSecondaryText : Colors.white24,
+              const SizedBox(width: 11),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      receipt.title,
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w600,
+                        color: isSun ? kSunHeaderText : Colors.white,
+                      ),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const SizedBox(height: 1),
+                    Text(
+                      '${receipt.counterparty} · ${receipt.formattedTimestamp}',
+                      style: TextStyle(
+                        fontSize: 10,
+                        color: isSun ? kSunSecondaryText : Colors.white38,
+                      ),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
                 ),
+              ),
+              const SizedBox(width: 8),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    '${isCredit ? '+' : '−'}${formatHtd(receipt.htdAmount)}',
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w700,
+                      color: isCredit
+                          ? (isSun ? kSunSuccess : const Color(0xFF51CF66))
+                          : (isSun ? kSunHeaderText : const Color(0xFFFFFBF0)),
+                    ),
+                  ),
+                  const SizedBox(height: 1),
+                  Text(
+                    receipt.isLive ? 'on-chain' : 'sandbox',
+                    style: TextStyle(
+                      fontSize: 9,
+                      color: isSun ? kSunSecondaryText : Colors.white24,
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
-        ],
+        ),
       ),
     );
   }

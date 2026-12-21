@@ -9,6 +9,8 @@ void main() {
     test('createDeposit parses HTTP 200 response correctly', () async {
       final mockClient = MockClient((request) async {
         expect(request.url.path, '/api/v1/deposits/create');
+        expect(request.headers['x-api-key'], 'secret-key');
+        expect(request.headers['Idempotency-Key'], 'idem-1');
         return http.Response(
           jsonEncode({
             'orderId': 'HTD-DEP-999',
@@ -25,10 +27,14 @@ void main() {
 
       final service = MoncashGatewayService(
         baseUrl: 'http://localhost:4000',
+        apiKey: 'secret-key',
         httpClient: mockClient,
       );
 
-      final result = await service.createDeposit(htdAmount: 100.0);
+      final result = await service.createDeposit(
+        htdAmount: 100.0,
+        idempotencyKey: 'idem-1',
+      );
       expect(result.orderId, 'HTD-DEP-999');
       expect(result.htdAmount, 100.0);
       expect(result.htgAmount, 500);

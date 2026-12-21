@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../models/wallet_state.dart';
 import '../screens/scanner_screen.dart';
+import '../theme/htd_theme.dart';
 import '../utils/qr_payload.dart';
 
 /// Outcome of the cash-out sheet.
@@ -46,7 +47,10 @@ Future<SellResult?> showSellSheet(
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
     ),
-    builder: (ctx) => _SellSheet(maxBalance: maxBalance),
+    builder: (ctx) => Theme(
+      data: buildNightTheme(),
+      child: _SellSheet(maxBalance: maxBalance),
+    ),
   );
 }
 

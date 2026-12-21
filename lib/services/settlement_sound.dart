@@ -19,6 +19,8 @@ class SettlementSound {
 
   int playCount = 0;
 
+  AudioPlayer? _player;
+
   Future<void> play() async {
     playCount++;
     onPlay?.call();
@@ -33,12 +35,24 @@ class SettlementSound {
     } catch (_) {}
 
     try {
-      final player = AudioPlayer();
+      final player = _player ??= AudioPlayer();
       await player.setVolume(1.0);
+      await player.stop();
       await player.play(AssetSource('sounds/settlement.mp3'));
     } catch (e) {
       // A failed chime must NEVER block a transaction.
       debugPrint('SettlementSound: playback failed ($e)');
+    }
+  }
+
+  /// Releases the underlying native audio player if one was initialized.
+  Future<void> dispose() async {
+    final player = _player;
+    _player = null;
+    if (player != null) {
+      try {
+        await player.dispose();
+      } catch (_) {}
     }
   }
 }

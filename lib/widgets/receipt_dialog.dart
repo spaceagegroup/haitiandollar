@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import '../models/wallet_state.dart';
+import '../theme/htd_theme.dart';
 
 /// Universal proof-of-settlement modal.
 ///
@@ -21,7 +22,10 @@ Future<void> showReceiptDialog(
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
     ),
-    builder: (ctx) => _ReceiptSheet(receipt: receipt),
+    builder: (ctx) => Theme(
+      data: buildNightTheme(),
+      child: _ReceiptSheet(receipt: receipt),
+    ),
   );
 }
 

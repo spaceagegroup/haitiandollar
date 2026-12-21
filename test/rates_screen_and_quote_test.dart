@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:haitiandollar/models/wallet_state.dart';
 import 'package:haitiandollar/screens/rates_screen.dart';
@@ -75,15 +75,29 @@ void main() {
     test('parses payload with reference.htgPerUsd numeric fallback', () {
       final json = <String, dynamic>{
         'source': 'BRH API',
-        'reference': <String, dynamic>{
-          'htgPerUsd': 131.25,
-        },
+        'reference': <String, dynamic>{'htgPerUsd': 131.25},
       };
 
       final quote = Quote.parse(json, 'Fallback', fromNetwork: false);
       expect(quote, isNotNull);
       expect(quote!.rate, 131.25);
       expect(quote.fromNetwork, isFalse);
+    });
+
+    test('parses live banking and informal market spreads when present', () {
+      final json = <String, dynamic>{
+        'source': 'BRH',
+        'reference': <String, dynamic>{'raw': 130.8622},
+        'banking': <String, dynamic>{'sell': 131.9102, 'spreadPct': 0.94},
+        'informal': <String, dynamic>{'sell': 136.0, 'spreadPct': 3.57},
+      };
+
+      final quote = Quote.parse(json, 'Fallback', fromNetwork: true);
+      expect(quote, isNotNull);
+      expect(quote!.bankingSell, 131.9102);
+      expect(quote.bankingSpreadPct, 0.94);
+      expect(quote.informalSell, 136.0);
+      expect(quote.informalSpreadPct, 3.57);
     });
 
     test('rejects corrupt rate or rate outside plausibility window', () {
@@ -128,27 +142,29 @@ void main() {
       expect(find.text('2,500.00'), findsOneWidget);
     });
 
-    testWidgets('RatesScreen renders without overflow on narrow 320px viewport', (tester) async {
-      tester.view.physicalSize = const Size(320, 800);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.resetPhysicalSize);
+    testWidgets(
+      'RatesScreen renders without overflow on narrow 320px viewport',
+      (tester) async {
+        tester.view.physicalSize = const Size(320, 800);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
 
-      final wallet = WalletState(openingBalance: 200.0);
+        final wallet = WalletState(openingBalance: 200.0);
 
-      await tester.pumpWidget(
-        ChangeNotifierProvider<WalletState>.value(
-          value: wallet,
-          child: const MaterialApp(home: RatesScreen()),
-        ),
-      );
-      await tester.pumpAndSettle();
+        await tester.pumpWidget(
+          ChangeNotifierProvider<WalletState>.value(
+            value: wallet,
+            child: const MaterialApp(home: RatesScreen()),
+          ),
+        );
+        await tester.pumpAndSettle();
 
-      expect(find.text('PARITY RULE'), findsOneWidget);
-      expect(find.text('Fixed'), findsOneWidget);
-      expect(find.text('IMPLIED USD'), findsOneWidget);
-      expect(find.text('BRH Ref'), findsOneWidget);
-      expect(tester.takeException(), isNull);
-    });
+        expect(find.text('PARITY RULE'), findsOneWidget);
+        expect(find.text('Fixed'), findsOneWidget);
+        expect(find.text('IMPLIED USD'), findsOneWidget);
+        expect(find.text('BRH Ref'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
   });
 }
-

@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
@@ -42,30 +43,46 @@ class MoncashWithdrawalResponse {
 class MoncashGatewayService {
   MoncashGatewayService({
     String? baseUrl,
+    this.apiKey,
     http.Client? httpClient,
-  })  : baseUrl = baseUrl ?? (kIsWeb ? 'http://localhost:4000' : 'http://10.0.2.2:4000'),
-        _client = httpClient ?? http.Client();
+    this.timeout = const Duration(seconds: 12),
+  }) : baseUrl =
+           baseUrl ??
+           (kIsWeb ? 'http://localhost:4000' : 'http://10.0.2.2:4000'),
+       _client = httpClient ?? http.Client();
 
   final String baseUrl;
+  final String? apiKey;
   final http.Client _client;
+  final Duration timeout;
+
+  Map<String, String> _headers({String? idempotencyKey}) => <String, String>{
+    'Content-Type': 'application/json',
+    if (apiKey != null && apiKey!.isNotEmpty) 'x-api-key': apiKey!,
+    if (idempotencyKey != null && idempotencyKey.isNotEmpty)
+      'Idempotency-Key': idempotencyKey,
+  };
 
   /// Requests a new MonCash deposit payment link for purchasing HTD.
   Future<MoncashDepositResponse> createDeposit({
     required double htdAmount,
     String? userAddress,
     String? phone,
+    String? idempotencyKey,
   }) async {
     try {
       final uri = Uri.parse('$baseUrl/api/v1/deposits/create');
-      final response = await _client.post(
-        uri,
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({
-          'htdAmount': htdAmount,
-          'userAddress': userAddress,
-          'phone': phone,
-        }),
-      );
+      final response = await _client
+          .post(
+            uri,
+            headers: _headers(idempotencyKey: idempotencyKey),
+            body: jsonEncode({
+              'htdAmount': htdAmount,
+              'userAddress': userAddress,
+              'phone': phone,
+            }),
+          )
+          .timeout(timeout);
 
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body) as Map<String, dynamic>;
@@ -88,7 +105,8 @@ class MoncashGatewayService {
       orderId: orderId,
       htdAmount: htdAmount,
       htgAmount: (htdAmount * 5.0).round(),
-      redirectUrl: 'https://sandbox.moncashbutton.digicelgroup.com/redirect?sim=$orderId',
+      redirectUrl:
+          'https://sandbox.moncashbutton.digicelgroup.com/redirect?sim=$orderId',
       paymentToken: 'sim_token_$orderId',
       isSimulated: true,
     );
@@ -99,18 +117,21 @@ class MoncashGatewayService {
     required double htdAmount,
     required String phone,
     String? userAddress,
+    String? idempotencyKey,
   }) async {
     try {
       final uri = Uri.parse('$baseUrl/api/v1/withdrawals/create');
-      final response = await _client.post(
-        uri,
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({
-          'htdAmount': htdAmount,
-          'phone': phone,
-          'userAddress': userAddress,
-        }),
-      );
+      final response = await _client
+          .post(
+            uri,
+            headers: _headers(idempotencyKey: idempotencyKey),
+            body: jsonEncode({
+              'htdAmount': htdAmount,
+              'phone': phone,
+              'userAddress': userAddress,
+            }),
+          )
+          .timeout(timeout);
 
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body) as Map<String, dynamic>;

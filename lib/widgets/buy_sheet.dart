@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../models/wallet_state.dart';
+import '../theme/htd_theme.dart';
 
 /// Outcome of the cash-in sheet.
 class BuyResult {
@@ -43,8 +44,10 @@ Future<BuyResult?> showBuySheet(
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setModalState) {
+      builder: (ctx) => Theme(
+        data: buildNightTheme(),
+        child: StatefulBuilder(
+          builder: (ctx, setModalState) {
           final htgCost = amount * kHtgPerHtd;
           final valid = amount > 0 && amount.isFinite;
 
@@ -166,7 +169,8 @@ Future<BuyResult?> showBuySheet(
               ],
             ),
           );
-        },
+          },
+        ),
       ),
     );
   } finally {

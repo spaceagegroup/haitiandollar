@@ -42,7 +42,22 @@ class PinAuthService {
     '1234', '4321', '0123', '3210', '9876', '6789', '2580', '1357', '2468',
   };
 
-  static bool isWeakPin(String pin) => _weakPins.contains(pin.trim());
+  static bool isWeakPin(String pin) {
+    final trimmed = pin.trim();
+    if (!RegExp(r'^\d{4}$').hasMatch(trimmed)) return true;
+    return _weakPins.contains(trimmed);
+  }
+
+  static bool _constantTimeEquals(String a, String b) {
+    final aUnits = a.codeUnits;
+    final bUnits = b.codeUnits;
+    if (aUnits.length != bUnits.length) return false;
+    var diff = 0;
+    for (var i = 0; i < aUnits.length; i++) {
+      diff |= aUnits[i] ^ bUnits[i];
+    }
+    return diff == 0;
+  }
 
   String? _pinHash;
   String? _pinSalt;
@@ -173,7 +188,7 @@ class PinAuthService {
     // Check Duress first
     if (_duressHash != null && _duressSalt != null) {
       final testDuressHash = await _deriveHash(pin, _duressSalt!);
-      if (testDuressHash == _duressHash) {
+      if (_constantTimeEquals(testDuressHash, _duressHash!)) {
         await _recordSuccess();
         return AuthResult.successDuress;
       }
@@ -181,7 +196,7 @@ class PinAuthService {
 
     // Check Primary PIN
     final testHash = await _deriveHash(pin, _pinSalt!);
-    if (testHash == _pinHash) {
+    if (_constantTimeEquals(testHash, _pinHash!)) {
       await _recordSuccess();
       return AuthResult.success;
     }
@@ -221,15 +236,15 @@ class PinAuthService {
   }
 
   /// Biometric authentication. NOTE: Remains available even if PIN is locked out.
+  ///
+  /// Fails closed (`false`) when no platform biometric handler is wired.
   Future<bool> authenticateWithBiometrics() async {
-    if (biometricAuthHandler != null) {
-      final ok = await biometricAuthHandler!();
-      if (ok) await _recordSuccess();
-      return ok;
+    if (biometricAuthHandler == null) {
+      return false;
     }
-    // Default fallback simulation
-    await _recordSuccess();
-    return true;
+    final ok = await biometricAuthHandler!();
+    if (ok) await _recordSuccess();
+    return ok;
   }
 
   Future<void> _recordSuccess() async {

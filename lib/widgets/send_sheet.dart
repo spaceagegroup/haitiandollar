@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../models/wallet_state.dart';
 import '../screens/scanner_screen.dart';
+import '../theme/htd_theme.dart';
 import '../utils/qr_payload.dart';
 
 /// Outcome of the peer-to-peer or merchant payment sheet.
@@ -30,8 +31,10 @@ Future<SendResult?> showSendSheet(
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
     ),
-    builder: (ctx) =>
-        _SendSheet(maxBalance: maxBalance, initialPayload: initialPayload),
+    builder: (ctx) => Theme(
+      data: buildNightTheme(),
+      child: _SendSheet(maxBalance: maxBalance, initialPayload: initialPayload),
+    ),
   );
 }
 

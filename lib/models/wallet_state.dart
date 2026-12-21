@@ -332,6 +332,10 @@ class WalletState extends ChangeNotifier {
   final List<TxnReceipt> _ledger = <TxnReceipt>[];
 
   double _htgPerUsd;
+  double? _bankingSellHtg;
+  double? _bankingSpreadPct;
+  double? _informalSellHtg;
+  double? _informalSpreadPct;
   bool _isRefreshing = false;
   bool _fetchedFromNetwork = false;
   bool _quoteScrapedLive = false;
@@ -560,6 +564,18 @@ class WalletState extends ChangeNotifier {
   /// Daily BRH reference rate (alias for [htgPerUsd]).
   double get brhRate => _htgPerUsd;
 
+  /// Published BRH commercial banking sell rate (HTG per USD), or null when unread.
+  double? get bankingSellHtg => _bankingSellHtg;
+
+  /// Published BRH commercial banking spread percentage, or null when unread.
+  double? get bankingSpreadPct => _bankingSpreadPct;
+
+  /// Published BRH informal cash market sell rate (HTG per USD), or null when unread.
+  double? get informalSellHtg => _informalSellHtg;
+
+  /// Published BRH informal cash market spread percentage, or null when unread.
+  double? get informalSpreadPct => _informalSpreadPct;
+
   /// Derived from the invariant: `5 / htgPerUsd`.
   double get usdPerHtd => kHtgPerHtd / _htgPerUsd;
 
@@ -718,6 +734,10 @@ class WalletState extends ChangeNotifier {
 
       if (quote != null) {
         _htgPerUsd = quote.rate;
+        _bankingSellHtg = quote.bankingSell;
+        _bankingSpreadPct = quote.bankingSpreadPct;
+        _informalSellHtg = quote.informalSell;
+        _informalSpreadPct = quote.informalSpreadPct;
         _quoteSource = quote.source;
         _quoteDate = quote.date;
         _rateOriginLabel = quote.origin;
@@ -804,6 +824,7 @@ class WalletState extends ChangeNotifier {
 
     final reference = decoded['reference'];
     final banking = decoded['banking'];
+    final informal = decoded['informal'];
     final rate =
         _asDouble(
           reference is Map<String, dynamic> ? reference['raw'] : null,
@@ -817,6 +838,13 @@ class WalletState extends ChangeNotifier {
 
     if (rate == null || !isPlausibleBrhRate(rate)) return null;
 
+    final rawBankingSell = banking is Map<String, dynamic>
+        ? (_asDouble(banking['sell']) ?? _asDouble(banking['htgPerUsd']))
+        : null;
+    final rawInformalSell = informal is Map<String, dynamic>
+        ? (_asDouble(informal['sell']) ?? _asDouble(informal['htgPerUsd']))
+        : null;
+
     return Quote(
       rate: rate,
       source: sanitizeText(
@@ -828,6 +856,21 @@ class WalletState extends ChangeNotifier {
       scrapedLive: decoded['liveScraped'] == true,
       fromNetwork: fromNetwork,
       origin: null,
+      bankingSell: rawBankingSell != null && isPlausibleBrhRate(rawBankingSell)
+          ? rawBankingSell
+          : null,
+      bankingSpreadPct: banking is Map<String, dynamic>
+          ? (_asDouble(banking['spreadPct']) ??
+              _asDouble(banking['spreadPercent']))
+          : null,
+      informalSell:
+          rawInformalSell != null && isPlausibleBrhRate(rawInformalSell)
+              ? rawInformalSell
+              : null,
+      informalSpreadPct: informal is Map<String, dynamic>
+          ? (_asDouble(informal['spreadPct']) ??
+              _asDouble(informal['spreadPercent']))
+          : null,
     );
   }
 
@@ -1164,6 +1207,10 @@ class Quote {
     required this.scrapedLive,
     required this.fromNetwork,
     required this.origin,
+    this.bankingSell,
+    this.bankingSpreadPct,
+    this.informalSell,
+    this.informalSpreadPct,
   });
 
   /// Gourdes per US dollar.
@@ -1188,6 +1235,18 @@ class Quote {
   /// published BRH quotation. Only non-null for [Quote]s constructed by
   /// [_fetchForexQuote].
   final String? origin;
+
+  /// Commercial banking sell rate (HTG per USD) from the BRH bulletin.
+  final double? bankingSell;
+
+  /// Commercial banking buy/sell spread percentage.
+  final double? bankingSpreadPct;
+
+  /// Informal cash market sell rate (HTG per USD) from the BRH bulletin.
+  final double? informalSell;
+
+  /// Informal cash market buy/sell spread percentage.
+  final double? informalSpreadPct;
 
   /// Parses a raw decoded JSON payload into a [Quote].
   /// Returns null if the rate is missing, unparseable, or fails plausibility checks.

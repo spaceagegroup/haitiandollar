@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
@@ -174,23 +174,25 @@ void main() {
       SharedPreferences.setMockInitialValues({});
     });
 
-    testWidgets('consumer dashboard shows the fixed parity and balance in English', (
-      tester,
-    ) async {
-      await tester.pumpWidget(
-        ChangeNotifierProvider(
-          create: (_) => WalletState(initialLocale: 'en', initialMasked: false),
-          child: const HtdApp(),
-        ),
-      );
-      await tester.pumpAndSettle();
+    testWidgets(
+      'consumer dashboard shows the fixed parity and balance in English',
+      (tester) async {
+        await tester.pumpWidget(
+          ChangeNotifierProvider(
+            create: (_) =>
+                WalletState(initialLocale: 'en', initialMasked: false),
+            child: const HtdApp(),
+          ),
+        );
+        await tester.pumpAndSettle();
 
-      expect(find.text('HAITIAN DOLLAR'), findsOneWidget);
-      expect(find.text('1 HTD = 5 HTG. Fixed.'), findsOneWidget);
-      expect(find.textContaining('128.50'), findsWidgets);
-      expect(find.text('Buy HTD'), findsOneWidget);
-      expect(find.text('Loan repayment'), findsOneWidget);
-    });
+        expect(find.text('HAITIAN DOLLAR'), findsOneWidget);
+        expect(find.text('1 HTD = 5 HTG. Fixed.'), findsOneWidget);
+        expect(find.textContaining('128.50'), findsWidgets);
+        expect(find.text('Buy HTD'), findsOneWidget);
+        expect(find.text('Loan repayment'), findsOneWidget);
+      },
+    );
 
     testWidgets(
       'tapping Loan repayment opens loan sheet without render errors',
@@ -204,7 +206,8 @@ void main() {
 
         await tester.pumpWidget(
           ChangeNotifierProvider(
-            create: (_) => WalletState(initialLocale: 'en', initialMasked: false),
+            create: (_) =>
+                WalletState(initialLocale: 'en', initialMasked: false),
             child: const HtdApp(),
           ),
         );
@@ -218,30 +221,32 @@ void main() {
       },
     );
 
-    testWidgets('consumer dashboard renders in Kreyòl Ayisyen and masked by default', (
-      tester,
-    ) async {
-      await tester.pumpWidget(
-        ChangeNotifierProvider(
-          create: (_) => WalletState(initialLocale: 'ht', initialMasked: true),
-          child: const HtdApp(),
-        ),
-      );
-      await tester.pumpAndSettle();
+    testWidgets(
+      'consumer dashboard renders in Kreyòl Ayisyen and masked by default',
+      (tester) async {
+        await tester.pumpWidget(
+          ChangeNotifierProvider(
+            create: (_) =>
+                WalletState(initialLocale: 'ht', initialMasked: true),
+            child: const HtdApp(),
+          ),
+        );
+        await tester.pumpAndSettle();
 
-      expect(find.text('HAITIAN DOLLAR'), findsOneWidget);
-      expect(find.text('H\$ ••••••'), findsOneWidget);
-      expect(find.text('Achte HTD'), findsOneWidget);
-      expect(find.text('Retire Kòb'), findsOneWidget);
-      expect(find.text('Voye Kòb'), findsOneWidget);
-      expect(find.text('Peye Kredi'), findsOneWidget);
+        expect(find.text('HAITIAN DOLLAR'), findsOneWidget);
+        expect(find.text('H\$ ••••••'), findsOneWidget);
+        expect(find.text('Achte HTD'), findsOneWidget);
+        expect(find.text('Retire Kòb'), findsOneWidget);
+        expect(find.text('Voye Kòb'), findsOneWidget);
+        expect(find.text('Peye Kredi'), findsOneWidget);
 
-      // Unmask by tapping the eye icon
-      await tester.tap(find.text('Kache'));
-      await tester.pumpAndSettle();
+        // Unmask by tapping the eye icon
+        await tester.tap(find.text('Kache'));
+        await tester.pumpAndSettle();
 
-      expect(find.textContaining('128.50'), findsWidgets);
-    });
+        expect(find.textContaining('128.50'), findsWidgets);
+      },
+    );
 
     test('state persists to SharedPreferences', () async {
       final wallet = WalletState(openingBalance: 128.50, initialLocale: 'ht');
@@ -270,13 +275,12 @@ void main() {
       expect(prefs.getBool('htd_outdoor_theme_v1'), isFalse);
     });
 
-    testWidgets('themeMode updates in HtdApp when outdoor mode changes', (tester) async {
+    testWidgets('themeMode updates in HtdApp when outdoor mode changes', (
+      tester,
+    ) async {
       final wallet = WalletState(initialOutdoor: false);
       await tester.pumpWidget(
-        ChangeNotifierProvider.value(
-          value: wallet,
-          child: const HtdApp(),
-        ),
+        ChangeNotifierProvider.value(value: wallet, child: const HtdApp()),
       );
       await tester.pumpAndSettle();
 
@@ -290,13 +294,12 @@ void main() {
       expect(materialApp.themeMode, ThemeMode.light);
     });
 
-    testWidgets('header sun/moon button toggles outdoor sun mode', (tester) async {
+    testWidgets('header sun/moon button toggles outdoor sun mode', (
+      tester,
+    ) async {
       final wallet = WalletState(initialOutdoor: false, initialLocale: 'ht');
       await tester.pumpWidget(
-        ChangeNotifierProvider.value(
-          value: wallet,
-          child: const HtdApp(),
-        ),
+        ChangeNotifierProvider.value(value: wallet, child: const HtdApp()),
       );
       await tester.pumpAndSettle();
 
@@ -313,33 +316,37 @@ void main() {
       expect(find.byTooltip('Mòd Lannwit'), findsOneWidget);
     });
 
-    testWidgets('sun mode updates balance text and header text contrast colors', (tester) async {
-      final wallet = WalletState(initialOutdoor: false, initialLocale: 'ht', initialMasked: false);
-      await tester.pumpWidget(
-        ChangeNotifierProvider.value(
-          value: wallet,
-          child: const HtdApp(),
-        ),
-      );
-      await tester.pumpAndSettle();
+    testWidgets(
+      'sun mode updates balance text and header text contrast colors',
+      (tester) async {
+        final wallet = WalletState(
+          initialOutdoor: false,
+          initialLocale: 'ht',
+          initialMasked: false,
+        );
+        await tester.pumpWidget(
+          ChangeNotifierProvider.value(value: wallet, child: const HtdApp()),
+        );
+        await tester.pumpAndSettle();
 
-      // Check balance text in night mode
-      final balanceFinder = find.textContaining('128.50');
-      expect(balanceFinder, findsWidgets);
+        // Check balance text in night mode
+        final balanceFinder = find.textContaining('128.50');
+        expect(balanceFinder, findsWidgets);
 
-      // Now toggle to sun mode
-      await tester.tap(find.byIcon(Icons.wb_sunny_outlined));
-      await tester.pumpAndSettle();
+        // Now toggle to sun mode
+        await tester.tap(find.byIcon(Icons.wb_sunny_outlined));
+        await tester.pumpAndSettle();
 
-      expect(wallet.isOutdoorMode, isTrue);
+        expect(wallet.isOutdoorMode, isTrue);
 
-      // Verify header title text color in Sun Mode is pitch black (0xFF000000)
-      final headerText = tester.widget<Text>(find.text('HAITIAN DOLLAR'));
-      expect(headerText.style?.color, const Color(0xFF000000));
+        // Verify header title text color in Sun Mode is pitch black (0xFF000000)
+        final headerText = tester.widget<Text>(find.text('HAITIAN DOLLAR'));
+        expect(headerText.style?.color, const Color(0xFF000000));
 
-      // Elapse remaining unmask timer
-      await tester.pump(const Duration(seconds: 7));
-    });
+        // Elapse remaining unmask timer
+        await tester.pump(const Duration(seconds: 7));
+      },
+    );
 
     testWidgets('switching mode shows the agent terminal', (tester) async {
       tester.view.physicalSize = const Size(1080, 1920);
@@ -362,39 +369,45 @@ void main() {
       expect(find.text('Phase 1 guardrails'), findsOneWidget);
     });
 
-    testWidgets('DashboardScreen renders without overflow on narrow 320px viewport', (tester) async {
-      tester.view.physicalSize = const Size(320, 800);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(() {
-        tester.view.resetPhysicalSize();
-        tester.view.resetDevicePixelRatio();
-      });
+    testWidgets(
+      'DashboardScreen renders without overflow on narrow 320px viewport',
+      (tester) async {
+        tester.view.physicalSize = const Size(320, 800);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
 
-      final wallet = WalletState(initialLocale: 'ht', initialMasked: false);
-      await tester.pumpWidget(
-        ChangeNotifierProvider.value(value: wallet, child: const HtdApp()),
-      );
-      await tester.pumpAndSettle();
-      expect(tester.takeException(), isNull);
-      await tester.pump(const Duration(seconds: 7));
-    });
+        final wallet = WalletState(initialLocale: 'ht', initialMasked: false);
+        await tester.pumpWidget(
+          ChangeNotifierProvider.value(value: wallet, child: const HtdApp()),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        await tester.pump(const Duration(seconds: 7));
+      },
+    );
 
-    testWidgets('KioskScreen renders without overflow on narrow 320px viewport', (tester) async {
-      tester.view.physicalSize = const Size(320, 800);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(() {
-        tester.view.resetPhysicalSize();
-        tester.view.resetDevicePixelRatio();
-      });
+    testWidgets(
+      'KioskScreen renders without overflow on narrow 320px viewport',
+      (tester) async {
+        tester.view.physicalSize = const Size(320, 800);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
 
-      final wallet = WalletState();
-      wallet.setMode(AppMode.kiosk);
-      await tester.pumpWidget(
-        ChangeNotifierProvider.value(value: wallet, child: const HtdApp()),
-      );
-      await tester.pumpAndSettle();
-      expect(tester.takeException(), isNull);
-    });
+        final wallet = WalletState();
+        wallet.setMode(AppMode.kiosk);
+        await tester.pumpWidget(
+          ChangeNotifierProvider.value(value: wallet, child: const HtdApp()),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      },
+    );
 
     test('settlement chime fires on successful buy, sell, and send', () {
       int chimes = 0;
@@ -465,5 +478,3 @@ void main() {
     });
   });
 }
-
-

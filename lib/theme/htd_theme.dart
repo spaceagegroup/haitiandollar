@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Caribbean Sun Mode: high-contrast palette for outdoor use on budget LCD
 /// screens (< 350 nits). Tested against direct sunlight at noon in Port-au-Prince.
@@ -44,8 +44,14 @@ ThemeData buildSunTheme() {
       surfaceTintColor: Colors.transparent,
     ),
     textTheme: const TextTheme(
-      displayLarge: TextStyle(color: kSunHeaderText, fontWeight: FontWeight.w900),
-      headlineMedium: TextStyle(color: kSunHeaderText, fontWeight: FontWeight.w700),
+      displayLarge: TextStyle(
+        color: kSunHeaderText,
+        fontWeight: FontWeight.w900,
+      ),
+      headlineMedium: TextStyle(
+        color: kSunHeaderText,
+        fontWeight: FontWeight.w700,
+      ),
       bodyLarge: TextStyle(color: kSunBodyText),
       bodyMedium: TextStyle(color: kSunBodyText),
       bodySmall: TextStyle(color: kSunSecondaryText),
@@ -74,8 +80,14 @@ ThemeData buildNightTheme() {
       surfaceTintColor: Colors.transparent,
     ),
     textTheme: const TextTheme(
-      displayLarge: TextStyle(color: kNightHeaderText, fontWeight: FontWeight.w900),
-      headlineMedium: TextStyle(color: kNightHeaderText, fontWeight: FontWeight.w700),
+      displayLarge: TextStyle(
+        color: kNightHeaderText,
+        fontWeight: FontWeight.w900,
+      ),
+      headlineMedium: TextStyle(
+        color: kNightHeaderText,
+        fontWeight: FontWeight.w700,
+      ),
       bodyLarge: TextStyle(color: kNightBodyText),
       bodyMedium: TextStyle(color: kNightBodyText),
       bodySmall: TextStyle(color: kNightSecondaryText),

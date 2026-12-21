@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:haitiandollar/models/wallet_state.dart';
 import 'package:haitiandollar/screens/dashboard_screen.dart';
@@ -96,7 +96,10 @@ void main() {
 
   group('rate source alignment with the website', () {
     test('the official rates URL and baseline match haitiandollar.com/htd#official-rates', () {
-      expect(kOfficialRatesUrl, 'https://www.haitiandollar.com/htd#official-rates');
+      expect(
+        kOfficialRatesUrl,
+        'https://www.haitiandollar.com/htd#official-rates',
+      );
       expect(kOfficialHtgPerUsd, 130.5583);
       expect(kMinPlausibleHtgPerUsd, 50);
       expect(kOfflineBaselineHtgPerUsd, 130.5583);
