@@ -95,13 +95,6 @@ jobs:
           X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
         run: npm run post-to-x
 
-      - name: Sync to public folder
-        if: steps.check.outputs.status == 'changed'
-        run: |
-          mkdir -p public
-          cp htd-quote.json public/htd-quote.json
-          cp htd-quote-history.json public/htd-quote-history.json 2>/dev/null || true
-
       - name: Report X post outcome
         if: steps.x_post.outcome == 'failure'
         run: |
@@ -114,7 +107,7 @@ jobs:
         run: |
           git config user.name "Honson Luma"
           git config user.email "legal@haitiandollar.com"
-          git add htd-quote.json public/htd-quote.json htd-quote-history.json public/htd-quote-history.json
+          git add htd-quote.json htd-quote-history.json
           if git diff --staged --quiet; then
             echo "No file changes detected."
           else

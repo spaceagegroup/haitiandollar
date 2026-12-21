@@ -8,8 +8,7 @@
  *   4. Average Acquisition Rate (AAR / TMA)
  *   5. BRH publication (value) date and day-over-day variations
  *
- * Writes htd-quote.json and htd-quote-history.json to the project root and
- * mirrors them into public/.
+ * Writes htd-quote.json and htd-quote-history.json to the project root.
  *
  * Safety rules:
  *   - A quotation is only written when the reference rate was actually read
@@ -342,7 +341,6 @@ function updateHistory(history, payload) {
 
 async function main() {
   const projectRoot = path.join(__dirname, '..');
-  const targets = [projectRoot, path.join(projectRoot, 'public')];
   const quotePath = path.join(projectRoot, 'htd-quote.json');
   const historyPath = path.join(projectRoot, 'htd-quote-history.json');
 
@@ -362,10 +360,8 @@ async function main() {
   const payload = buildPayload(parsed, existingQuote);
   const history = updateHistory(readJson(historyPath, []), payload);
 
-  for (const dir of targets) {
-    writeJson(path.join(dir, 'htd-quote.json'), payload);
-    writeJson(path.join(dir, 'htd-quote-history.json'), history);
-  }
+  writeJson(quotePath, payload);
+  writeJson(historyPath, history);
 
   const { reference, banking, informal, spreadComparison: sc } = payload;
   console.log('\n==============================================');

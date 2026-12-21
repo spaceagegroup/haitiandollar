@@ -82,12 +82,7 @@ async function postRateToX() {
     quote.lastTweetedDate = quote.date;
     quote.lastTweetedBrhDate = publicationKey(quote);
     if (tweetId) quote.lastTweetId = tweetId;
-    const json = JSON.stringify(quote, null, 2) + '\n';
-    fs.writeFileSync(quotePath, json);
-    const publicQuotePath = path.join(projectRoot, 'public', 'htd-quote.json');
-    if (fs.existsSync(path.dirname(publicQuotePath))) {
-      fs.writeFileSync(publicQuotePath, json);
-    }
+    fs.writeFileSync(quotePath, JSON.stringify(quote, null, 2) + '\n');
   };
 
   try {
