@@ -1,6 +1,25 @@
 import React from 'react';
 import { cn } from '@/lib/utils';
-import * as Icons from 'lucide-react';
+import {
+  Anchor,
+  ArrowRightLeft,
+  Banknote,
+  Globe,
+  Percent,
+  ShieldCheck,
+  Wallet,
+  type LucideIcon,
+} from 'lucide-react';
+
+const CARD_ICONS: Record<string, LucideIcon> = {
+  Anchor,
+  ArrowRightLeft,
+  Banknote,
+  Globe,
+  Percent,
+  ShieldCheck,
+  Wallet,
+};
 
 interface CardProps {
   title: string;
@@ -10,7 +29,7 @@ interface CardProps {
 }
 
 export const Card: React.FC<CardProps> = ({ title, description, iconName, className }) => {
-  const Icon = iconName ? (Icons as any)[iconName] : null;
+  const Icon = iconName ? CARD_ICONS[iconName] : null;
 
   return (
     <div className={cn("p-6 rounded-xl bg-white shadow-sm border border-neutral-gray/20 hover:shadow-md transition-shadow", className)}>

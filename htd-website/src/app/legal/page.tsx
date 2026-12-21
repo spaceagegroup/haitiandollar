@@ -1,5 +1,4 @@
 import React from 'react';
-import { SectionHeading } from '@/components/ui/SectionHeading';
 
 export default function LegalPage() {
   return (
@@ -17,7 +16,7 @@ export default function LegalPage() {
         <div className="container mx-auto px-4 md:px-8 max-w-4xl prose prose-navy prose-lg">
           <h2 className="text-2xl font-bold font-heading text-navy mb-4">Risk Disclosure & Disclaimers</h2>
           <p className="text-neutral-gray leading-relaxed mb-6">
-            <strong>TOKENS MAY HAVE NO VALUE.</strong> The purchase of Haitian Dollar (HTD) tokens involves a high degree of risk. The information presented on this website does not constitute investment advice, financial advice, trading advice, or any other sort of advice and you should not treat any of the website's content as such.
+            <strong>TOKENS MAY HAVE NO VALUE.</strong> The purchase of Haitian Dollar (HTD) tokens involves a high degree of risk. The information presented on this website does not constitute investment advice, financial advice, trading advice, or any other sort of advice and you should not treat any of the website&apos;s content as such.
           </p>
           <p className="text-neutral-gray leading-relaxed mb-6">
             Haitian Dollar Inc does not recommend that any cryptocurrency should be bought, sold, or held by you. Do conduct your own due diligence and consult your financial advisor before making any investment decisions.

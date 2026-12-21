@@ -65,6 +65,9 @@ const Navbar = () => {
 
         {/* Mobile Menu Toggle */}
         <button
+          type="button"
+          aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={isMobileMenuOpen}
           className={cn(
             "md:hidden z-50 p-2",
             isScrolled || pathname !== '/' || isMobileMenuOpen ? "text-navy" : "text-white"

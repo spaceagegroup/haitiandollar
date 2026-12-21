@@ -52,7 +52,7 @@ export default function ContactPage() {
                 className="mb-8"
               />
               <p className="text-neutral-gray leading-relaxed mb-12">
-                Whether you're an investor, a potential partner, or a user with questions about the platform, we'd love to hear from you. Fill out the form or reach out via our official channels below.
+                Whether you&apos;re an investor, a potential partner, or a user with questions about the platform, we&apos;d love to hear from you. Fill out the form or reach out via our official channels below.
               </p>
 
               <div className="space-y-8">

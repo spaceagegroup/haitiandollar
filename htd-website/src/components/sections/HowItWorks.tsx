@@ -1,7 +1,13 @@
 import React from 'react';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { HOW_IT_WORKS_STEPS } from '@/lib/constants';
-import * as Icons from 'lucide-react';
+import { ArrowRightLeft, Banknote, Wallet, type LucideIcon } from 'lucide-react';
+
+const STEP_ICONS: Record<string, LucideIcon> = {
+  Wallet,
+  ArrowRightLeft,
+  Banknote,
+};
 
 const HowItWorks = () => {
   return (
@@ -18,11 +24,11 @@ const HowItWorks = () => {
           <div className="hidden md:block absolute top-12 left-1/6 right-1/6 h-[2px] bg-neutral-gray/20 -z-10" />
 
           {HOW_IT_WORKS_STEPS.map((step, idx) => {
-            const Icon = (Icons as any)[step.icon];
+            const Icon = STEP_ICONS[step.icon];
             return (
               <div key={idx} className="relative flex flex-col items-center text-center">
                 <div className="w-24 h-24 rounded-full bg-neutral-offwhite border-4 border-white shadow-sm flex items-center justify-center mb-6 relative z-10">
-                  <Icon className="w-10 h-10 text-navy" />
+                  {Icon && <Icon className="w-10 h-10 text-navy" />}
                   <div className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-gold text-navy font-bold flex items-center justify-center text-sm shadow-sm">
                     {step.step}
                   </div>

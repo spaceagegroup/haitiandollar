@@ -14,7 +14,19 @@
       "linux/**",
       "macos/**",
       "build/**",
-      "htd-website/**"
+      "web/**",
+      "assets/**",
+      "server/**",
+      "scripts/**",
+      "public/**",
+      "htd-website/**",
+      "package.json",
+      "package-lock.json",
+      "pubspec.yaml",
+      "pubspec.lock",
+      "analysis_options.yaml",
+      "new-footer.html",
+      "*.md"
     ],
     "cleanUrls": true,
     "trailingSlash": false,
@@ -103,6 +115,14 @@
           {
             "key": "X-Frame-Options",
             "value": "SAMEORIGIN"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "strict-origin-when-cross-origin"
+          },
+          {
+            "key": "Permissions-Policy",
+            "value": "camera=(), microphone=(), geolocation=()"
           }
         ]
       }

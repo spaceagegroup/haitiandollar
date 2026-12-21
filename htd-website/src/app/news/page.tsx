@@ -1,5 +1,4 @@
 import React from 'react';
-import { SectionHeading } from '@/components/ui/SectionHeading';
 import { MOCK_NEWS } from '@/lib/constants';
 import { Calendar } from 'lucide-react';
 import Link from 'next/link';
