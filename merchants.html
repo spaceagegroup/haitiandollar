@@ -42,7 +42,7 @@
   <link rel="alternate" type="application/rss+xml" title="Haitian Dollar (HTD) News" href="/feed.xml">
 
   <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/styles.css" />
 
   <!-- Google Fonts: Inter & Montserrat -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,6 +71,17 @@
       }
     }
   </script>
+  <!-- Open Graph & Twitter Cards -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Haitian Dollar (HTD)" />
+  <meta property="og:url" content="https://haitiandollar.com/merchants" />
+  <meta property="og:title" content="Merchant Solutions | Haitian Dollar (HTD)" />
+  <meta property="og:description" content="Accept Haitian Dollar (HTD) for B2B supplier payments and retail commerce. Eliminate cash transit risk, settle instantly, and redeem for cash anytime." />
+  <meta property="og:image" content="https://haitiandollar.com/banner-wide.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Merchant Solutions | Haitian Dollar (HTD)" />
+  <meta name="twitter:description" content="Accept Haitian Dollar (HTD) for B2B supplier payments and retail commerce. Eliminate cash transit risk, settle instantly, and redeem for cash anytime." />
+  <meta name="twitter:image" content="https://haitiandollar.com/banner-wide.jpg" />
 </head>
 
 <body class="bg-offWhite text-ink font-sans antialiased selection:bg-brandYellow selection:text-ink overflow-x-hidden">
@@ -82,7 +93,7 @@
         <img src="/logo.png" alt="HTD" class="w-3.5 h-3.5 rounded-full" />
         <span>Haitian Dollar Inc. (SEC CIK 0001906040) · Not currently offering or soliciting securities</span>
       </div>
-      <a href="/legal.html" class="underline hover:text-brandYellow transition-colors text-[11px]">Offering &amp; Risk Disclosures</a>
+      <a href="/legal" class="underline hover:text-brandYellow transition-colors text-[11px]">Offering &amp; Risk Disclosures</a>
     </div>
   </aside>
 
@@ -153,7 +164,7 @@
       <a href="/contact" class="block py-2 text-ink hover:text-brandRed">Contact</a>
       <a href="#onboard" class="block w-full text-center py-2.5 rounded-lg bg-brandRed text-white font-semibold">Accept HTD</a>
       <div class="pt-2 border-t border-borderGray text-xs text-ink/60">
-        <a href="/legal.html" class="block py-1 hover:text-brandRed">Offering &amp; Risk Disclosures (SEC CIK 0001906040)</a>
+        <a href="/legal" class="block py-1 hover:text-brandRed">Offering &amp; Risk Disclosures (SEC CIK 0001906040)</a>
       </div>
     </div>
   </header>
@@ -483,7 +494,7 @@
           <!-- General Contact Fallback Link -->
           <div class="text-center pt-2">
             <p class="text-xs text-ink/70">
-              Have questions first? <a href="/contact.html" class="underline font-semibold text-ink hover:text-brandRed">Use our general contact form &rarr;</a>
+              Have questions first? <a href="/contact" class="underline font-semibold text-ink hover:text-brandRed">Use our general contact form &rarr;</a>
             </p>
           </div>
         </form>
@@ -551,9 +562,9 @@
         <div class="md:col-span-2">
           <p class="text-[11px] font-display font-bold uppercase tracking-wider text-brandYellow mb-3">Protocol</p>
           <ul class="text-xs space-y-2 text-white/70">
-            <li><a href="/htd.html" class="hover:text-white transition-colors">What is HTD</a></li>
-            <li><a href="/merchants.html" class="hover:text-white transition-colors">Merchants</a></li>
-            <li><a href="/users.html" class="hover:text-white transition-colors">Users</a></li>
+            <li><a href="/htd" class="hover:text-white transition-colors">What is HTD</a></li>
+            <li><a href="/merchants" class="hover:text-white transition-colors">Merchants</a></li>
+            <li><a href="/users" class="hover:text-white transition-colors">Users</a></li>
           </ul>
         </div>
 
@@ -561,19 +572,19 @@
         <div class="md:col-span-2">
           <p class="text-[11px] font-display font-bold uppercase tracking-wider text-brandYellow mb-3">Company</p>
           <ul class="text-xs space-y-2 text-white/70">
-            <li><a href="/about.html" class="hover:text-white transition-colors">About</a></li>
-            <li><a href="/investors.html" class="hover:text-white transition-colors">Investors</a></li>
-            <li><a href="/news.html" class="hover:text-white transition-colors">News</a></li>
+            <li><a href="/about" class="hover:text-white transition-colors">About</a></li>
+            <li><a href="/investors" class="hover:text-white transition-colors">Investors</a></li>
+            <li><a href="/news" class="hover:text-white transition-colors">News</a></li>
           </ul>
         </div>
 
         <!-- Contact (single row) -->
         <div class="md:col-span-3">
           <p class="text-[11px] font-display font-bold uppercase tracking-wider text-brandYellow mb-3">
-            <a href="/contact.html" class="hover:underline">Contact</a>
+            <a href="/contact" class="hover:underline">Contact</a>
           </p>
           <ul class="text-xs space-y-2 text-white/70 font-mono">
-            <li><a href="/contact.html" class="text-brandYellow hover:text-white transition-colors font-sans font-semibold flex items-center gap-1">Online Contact Form &rarr;</a></li>
+            <li><a href="/contact" class="text-brandYellow hover:text-white transition-colors font-sans font-semibold flex items-center gap-1">Online Contact Form &rarr;</a></li>
             <li><a href="mailto:admin@haitiandollar.com" class="hover:text-white transition-colors">admin@haitiandollar.com</a></li>
             <li><a href="mailto:legal@haitiandollar.com" class="hover:text-white transition-colors">legal@haitiandollar.com</a></li>
           </ul>
@@ -587,13 +598,13 @@
         <!-- Privacy / Legal / Copyright row -->
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-[11px] text-white/40 mb-4">
           <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <a href="/legal.html#privacy" class="hover:text-brandYellow transition-colors">Privacy Policy</a>
+            <a href="/legal#privacy" class="hover:text-brandYellow transition-colors">Privacy Policy</a>
             <span class="text-white/20 hidden sm:inline">·</span>
-            <a href="/legal.html#cookies" class="hover:text-brandYellow transition-colors">Cookie Policy</a>
+            <a href="/legal#cookies" class="hover:text-brandYellow transition-colors">Cookie Policy</a>
             <span class="text-white/20 hidden sm:inline">·</span>
-            <a href="/legal.html#terms" class="hover:text-brandYellow transition-colors">Terms of Service</a>
+            <a href="/legal#terms" class="hover:text-brandYellow transition-colors">Terms of Service</a>
             <span class="text-white/20 hidden sm:inline">·</span>
-            <a href="/legal.html#reg-d" class="hover:text-brandYellow transition-colors">SEC Regulatory Notice</a>
+            <a href="/legal#reg-d" class="hover:text-brandYellow transition-colors">SEC Regulatory Notice</a>
             <span class="text-white/20 hidden sm:inline">·</span>
             <a href="/feed.xml" class="hover:text-brandYellow transition-colors">RSS</a>
             <span class="text-white/20 hidden sm:inline">·</span>
@@ -679,7 +690,7 @@
         <div class="flex-1 min-w-0">
           <p class="text-xs sm:text-sm text-ink/80 leading-snug">
             <strong class="font-display font-bold text-ink">We use cookies.</strong>
-            Essential cookies keep the site working. Analytics cookies help us understand usage. Read our <a href="/legal.html#cookies" class="underline text-brandRed hover:text-ink font-medium">Cookie Policy</a>.
+            Essential cookies keep the site working. Analytics cookies help us understand usage. Read our <a href="/legal#cookies" class="underline text-brandRed hover:text-ink font-medium">Cookie Policy</a>.
           </p>
         </div>
 

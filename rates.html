@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
@@ -7,7 +8,8 @@
   <meta name="google-site-verification" content="googleaad7d53267bd2aad">
 
   <title>BRH Daily Exchange Rates &amp; HTD Conversions | Haitian Dollar</title>
-  <meta name="description" content="Official Banque de la République d'Haïti (BRH) daily market rates, informal vs banking spreads, and Haitian Dollar (1 HTD = 5 HTG) conversion metrics.">
+  <meta name="description"
+    content="Official Banque de la République d'Haïti (BRH) daily market rates, informal vs banking spreads, and Haitian Dollar (1 HTD = 5 HTG) conversion metrics.">
   <link rel="canonical" href="https://haitiandollar.com/rates">
   <link rel="icon" type="image/png" href="/logo.png">
   <link rel="alternate" type="application/rss+xml" title="Haitian Dollar (HTD) News" href="/feed.xml">
@@ -16,13 +18,15 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://haitiandollar.com/rates" />
   <meta property="og:title" content="BRH Daily Rates &amp; HTD Conversions | Haitian Dollar Inc." />
-  <meta property="og:description" content="Official Banque de la République d'Haïti daily benchmark, commercial bank vs informal market spreads, and 1 HTD = 5 HTG parity invariant." />
+  <meta property="og:description"
+    content="Official Banque de la République d'Haïti daily benchmark, commercial bank vs informal market spreads, and 1 HTD = 5 HTG parity invariant." />
   <meta property="og:image" content="https://haitiandollar.com/rates-banner.png" />
   <meta property="og:image:secure_url" content="https://haitiandollar.com/rates-banner.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Banque de la République d'Haïti (BRH) Daily Rates &amp; Haitian Dollar Parity Terminal" />
+  <meta property="og:image:alt"
+    content="Banque de la République d'Haïti (BRH) Daily Rates &amp; Haitian Dollar Parity Terminal" />
   <meta property="og:site_name" content="Haitian Dollar Inc." />
 
   <!-- Twitter / X Card Tags -->
@@ -31,17 +35,19 @@
   <meta name="twitter:creator" content="@haitiandollar" />
   <meta name="twitter:domain" content="haitiandollar.com" />
   <meta name="twitter:title" content="BRH Daily Rates &amp; HTD Conversions | Haitian Dollar Inc." />
-  <meta name="twitter:description" content="Official Banque de la République d'Haïti daily benchmark, commercial bank vs informal market spreads, and 1 HTD = 5 HTG parity invariant." />
+  <meta name="twitter:description"
+    content="Official Banque de la République d'Haïti daily benchmark, commercial bank vs informal market spreads, and 1 HTD = 5 HTG parity invariant." />
   <meta name="twitter:image" content="https://haitiandollar.com/rates-banner.png" />
   <meta name="twitter:image:src" content="https://haitiandollar.com/rates-banner.png" />
-  <meta name="twitter:image:alt" content="Banque de la République d'Haïti (BRH) Daily Rates &amp; Haitian Dollar Parity Terminal" />
+  <meta name="twitter:image:alt"
+    content="Banque de la République d'Haïti (BRH) Daily Rates &amp; Haitian Dollar Parity Terminal" />
 
   <link rel="image_src" href="https://haitiandollar.com/rates-banner.png" />
 
   <!-- Google Consent Mode v2 + GA4 -->
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+    function gtag() { dataLayer.push(arguments); }
 
     const savedConsent = JSON.parse(localStorage.getItem('htd_cookie_consent') || 'null');
 
@@ -71,12 +77,14 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-DMBN9HX803"></script>
 
   <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/styles.css" />
 
   <!-- Google Fonts: Inter & Montserrat -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap"
+    rel="stylesheet">
 
   <!-- Pinned Lucide Icons (Script only, no duplicate CSS) -->
   <script src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
@@ -100,24 +108,58 @@
       }
     }
   </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Banque de la République d'Haïti (BRH) Daily Exchange Rates & HTD Parity",
+  "description": "Daily BRH reference rate, commercial banking buy/sell spreads, informal cash market spreads, TMA/AAR, and fixed 1 HTD = 5 HTG implied USD valuations.",
+  "url": "https://haitiandollar.com/rates",
+  "creator": {
+    "@type": "Organization",
+    "name": "Haitian Dollar Inc.",
+    "url": "https://haitiandollar.com/"
+  },
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://haitiandollar.com/htd-quote.json"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://haitiandollar.com/htd-quote-history.json"
+    }
+  ],
+  "isBasedOn": "https://www.brh.ht/taux-du-jour/",
+  "inLanguage": [
+    "en",
+    "ht"
+  ]
+}
+  </script>
 </head>
 
 <body class="bg-ink text-white font-sans antialiased selection:bg-brandYellow selection:text-ink overflow-x-hidden">
 
   <!-- TOP COMPLIANCE BAR: hidden on mobile (<sm) to preserve fold space, visible on tablet+ -->
-  <aside aria-label="Regulatory Notice" class="hidden sm:block bg-black text-white/80 text-xs py-1.5 px-4 border-b border-white/10">
+  <aside aria-label="Regulatory Notice"
+    class="hidden sm:block bg-black text-white/80 text-xs py-1.5 px-4 border-b border-white/10">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
       <div class="flex items-center gap-2 text-center sm:text-left text-[11px]">
         <img src="/logo.png" alt="HTD" class="w-3.5 h-3.5 rounded-full" />
         <span>Haitian Dollar Inc. (SEC CIK 0001906040) · Official Market Rate Terminal</span>
       </div>
-      <a href="/legal.html" class="underline hover:text-brandYellow transition-colors text-[11px]">Offering &amp; Risk Disclosures</a>
+      <a href="/legal" class="underline hover:text-brandYellow transition-colors text-[11px]">Offering &amp; Risk
+        Disclosures</a>
     </div>
   </aside>
 
   <!-- NAVIGATION -->
   <header class="border-b border-white/10 bg-[#0F0F0F]/95 backdrop-blur-md sticky top-0 z-50">
-    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 lg:h-20 flex items-center justify-between" aria-label="Main Navigation">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 lg:h-20 flex items-center justify-between"
+      aria-label="Main Navigation">
       <!-- Brand -->
       <a href="/" class="flex items-center gap-2 sm:gap-3">
         <img src="/logo.png" alt="HTD" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full ring-1 ring-brandYellow shrink-0" />
@@ -144,27 +186,35 @@
       <!-- Controls: Language + Menu -->
       <div class="flex items-center gap-2 sm:gap-3">
         <!-- Language Switcher Pill (Accessible aria-pressed, minimum touch target) -->
-        <div class="flex items-center bg-[#1A1A1A] border border-white/10 rounded-full p-0.5 text-xs font-bold" role="group" aria-label="Language selection">
-          <button id="lang-btn-en" onclick="setLanguage('en')" aria-pressed="true" class="px-2.5 py-1 rounded-full text-[11px] bg-[#FCC419] text-black font-extrabold transition-colors">
+        <div class="flex items-center bg-[#1A1A1A] border border-white/10 rounded-full p-0.5 text-xs font-bold"
+          role="group" aria-label="Language selection">
+          <button id="lang-btn-en" onclick="setLanguage('en')" aria-pressed="true"
+            class="px-2.5 py-1 rounded-full text-[11px] bg-[#FCC419] text-black font-extrabold transition-colors">
             EN
           </button>
-          <button id="lang-btn-ht" onclick="setLanguage('ht')" aria-pressed="false" class="px-2.5 py-1 rounded-full text-[11px] text-white/70 hover:text-white transition-colors">
+          <button id="lang-btn-ht" onclick="setLanguage('ht')" aria-pressed="false"
+            class="px-2.5 py-1 rounded-full text-[11px] text-white/70 hover:text-white transition-colors">
             HT
           </button>
         </div>
 
-        <a href="/htd" class="hidden sm:inline-flex items-center justify-center px-3.5 py-1.5 rounded-lg bg-brandRed text-white font-semibold text-xs hover:bg-brandRed/90 transition-all">
+        <a href="/htd"
+          class="hidden sm:inline-flex items-center justify-center px-3.5 py-1.5 rounded-lg bg-brandRed text-white font-semibold text-xs hover:bg-brandRed/90 transition-all">
           Token Specs &rarr;
         </a>
 
-        <button id="mobile-menu-btn" class="lg:hidden p-2 text-white/80 hover:text-white focus:outline-none rounded-lg" aria-label="Toggle Menu" aria-expanded="false">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+        <button id="mobile-menu-btn" class="lg:hidden p-2 text-white/80 hover:text-white focus:outline-none rounded-lg"
+          aria-label="Toggle Menu" aria-expanded="false">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+          </svg>
         </button>
       </div>
     </nav>
 
     <!-- Mobile Drawer -->
-    <div id="mobile-menu" class="hidden lg:hidden border-b border-white/10 bg-ink px-4 pt-3 pb-6 space-y-3 font-medium text-base text-white/80">
+    <div id="mobile-menu"
+      class="hidden lg:hidden border-b border-white/10 bg-ink px-4 pt-3 pb-6 space-y-3 font-medium text-base text-white/80">
       <a href="/about" class="block py-1 hover:text-white">About</a>
       <a href="/htd" class="block py-1 hover:text-white">HTD Token</a>
       <a href="/merchants" class="block py-1 hover:text-white">Merchants</a>
@@ -174,7 +224,8 @@
       <a href="/rates" class="block py-1 text-brandYellow font-bold">BRH Daily Rates &amp; Spreads</a>
       <a href="/contact" class="block py-1 hover:text-white">Contact</a>
       <div class="pt-2 border-t border-white/10 text-xs text-white/50">
-        <a href="/legal.html" class="block py-1 hover:text-brandYellow">Offering &amp; Risk Disclosures (SEC CIK 0001906040)</a>
+        <a href="/legal" class="block py-1 hover:text-brandYellow">Offering &amp; Risk Disclosures (SEC CIK
+          0001906040)</a>
       </div>
     </div>
   </header>
@@ -184,10 +235,12 @@
 
     <!-- HERO SECTION & FRESHNESS BADGE -->
     <section class="text-center space-y-4 sm:space-y-6">
-      
+
       <!-- Dynamic Status Pill (with role="status") -->
-      <div id="freshness-badge" role="status" aria-live="polite" class="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs font-mono">
-        <span id="freshness-dot" class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+      <div id="freshness-badge" role="status" aria-live="polite"
+        class="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs font-mono">
+        <span id="freshness-dot"
+          class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
         <span id="freshness-label" class="font-bold text-white uppercase tracking-wider">Live BRH Publication</span>
         <span class="text-white/40">·</span>
         <span id="display-date-badge" class="text-brandYellow font-semibold">Today</span>
@@ -195,7 +248,8 @@
 
       <!-- Main Title & Subtitle (Responsive Typography Scale) -->
       <div class="space-y-2 sm:space-y-3 max-w-3xl mx-auto">
-        <h1 id="page-title" class="text-2xl sm:text-3xl md:text-5xl font-black tracking-tight text-white leading-tight font-display">
+        <h1 id="page-title"
+          class="text-2xl sm:text-3xl md:text-5xl font-black tracking-tight text-white leading-tight font-display">
           Banque de la République d'Haïti (BRH) Daily Rates
         </h1>
         <p id="page-subtitle" class="text-xs sm:text-sm text-white/60 mt-2 max-w-lg mx-auto leading-relaxed">
@@ -205,43 +259,64 @@
 
       <!-- TOP DUAL KPI CARDS: Invariant & Implied Purchasing Power -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 max-w-4xl mx-auto pt-2 sm:pt-4 text-left">
-        
+
         <!-- CARD 1: PROTOCOL PARITY RULE -->
-        <div class="bg-gradient-to-br from-white/10 to-white/5 border border-white/10 rounded-2xl p-5 sm:p-7 relative overflow-hidden shadow-2xl">
-          <div class="absolute -top-10 -right-10 w-32 h-32 bg-brandYellow/10 rounded-full blur-2xl pointer-events-none"></div>
-          <div class="flex items-center justify-between gap-2 text-xs font-mono text-white/50 uppercase tracking-wider mb-2.5 sm:mb-3">
+        <div
+          class="bg-gradient-to-br from-white/10 to-white/5 border border-white/10 rounded-2xl p-5 sm:p-7 relative overflow-hidden shadow-2xl">
+          <div class="absolute -top-10 -right-10 w-32 h-32 bg-brandYellow/10 rounded-full blur-2xl pointer-events-none">
+          </div>
+          <div
+            class="flex items-center justify-between gap-2 text-xs font-mono text-white/50 uppercase tracking-wider mb-2.5 sm:mb-3">
             <span id="label-invariant-title" class="text-[11px] sm:text-xs">Protocol Parity Rule</span>
-            <span class="px-2 py-0.5 rounded bg-brandYellow/20 text-brandYellow text-[10px] sm:text-[11px] font-bold whitespace-nowrap">Fixed Forever</span>
+            <span
+              class="px-2 py-0.5 rounded bg-brandYellow/20 text-brandYellow text-[10px] sm:text-[11px] font-bold whitespace-nowrap">Fixed
+              Forever</span>
           </div>
           <div class="font-display font-black text-3xl sm:text-4xl md:text-5xl text-white tracking-tight">
-            1 HTD = <span class="text-brandYellow">5.00</span> <span class="text-base sm:text-lg font-mono text-white/40 font-normal">HTG</span>
+            1 HTD = <span class="text-brandYellow">5.00</span> <span
+              class="text-base sm:text-lg font-mono text-white/40 font-normal">HTG</span>
           </div>
           <p id="label-invariant-explainer" class="text-xs text-white/60 mt-2 sm:mt-3 leading-relaxed">
             This is the century-old monetary convention Haitians have used since 1912. It does not change.
           </p>
-          <div class="mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono text-white/60">
+          <div
+            class="mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono text-white/60">
             <span>Inverse Rule:</span>
             <span class="text-white font-bold">1 HTG = 0.20 HTD</span>
           </div>
         </div>
 
         <!-- CARD 2: IMPLIED USD VALUE & BENCHMARK -->
-        <div class="bg-gradient-to-br from-white/10 to-white/5 border border-white/10 rounded-2xl p-5 sm:p-7 relative overflow-hidden shadow-2xl">
-          <div class="absolute -top-10 -right-10 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
-          <div class="flex items-center justify-between gap-2 text-xs font-mono text-white/50 uppercase tracking-wider mb-2.5 sm:mb-3">
+        <div
+          class="bg-gradient-to-br from-white/10 to-white/5 border border-white/10 rounded-2xl p-5 sm:p-7 relative overflow-hidden shadow-2xl">
+          <div class="absolute -top-10 -right-10 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none">
+          </div>
+          <div
+            class="flex items-center justify-between gap-2 text-xs font-mono text-white/50 uppercase tracking-wider mb-2.5 sm:mb-3">
             <span id="label-implied-title" class="text-[11px] sm:text-xs">Implied US Dollar Purchasing Power</span>
-            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] sm:text-[11px] font-bold whitespace-nowrap">BRH Reference</span>
+            <span
+              class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] sm:text-[11px] font-bold whitespace-nowrap">BRH
+              Reference</span>
           </div>
           <div class="font-display font-black text-3xl sm:text-4xl md:text-5xl text-white tracking-tight">
-            1 HTD ≈ <span id="hero-htd-usd" class="text-emerald-400">$0.0383</span> <span class="text-base sm:text-lg font-mono text-white/40 font-normal">USD</span>
+            1 HTD ≈ <span id="hero-htd-usd" class="text-emerald-400">$0.0383</span> <span
+              class="text-base sm:text-lg font-mono text-white/40 font-normal">USD</span>
           </div>
-          <div class="text-xs text-white/60 mt-2 sm:mt-3 flex items-center gap-2">
+          <div class="text-xs text-white/60 mt-2 sm:mt-3 flex flex-wrap items-center gap-2">
             <span>BRH Benchmark:</span>
-            <strong id="hero-ref-rate" class="font-mono text-white font-bold">1 USD = 130.4713 HTG</strong>
+            <strong id="hero-ref-rate" class="font-mono text-white font-bold">1 USD = 130.8622 HTG</strong>
+            <span id="hero-day-change"
+              class="hidden px-2 py-0.5 rounded bg-white/10 font-mono text-[10px] font-bold"></span>
           </div>
-          <div class="mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono text-white/60">
+          <div
+            class="mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-white/60">
             <span>USD in Haitian Dollars:</span>
-            <strong id="hero-usd-htd" class="text-brandYellow font-bold">1 USD = 26.09 HTD</strong>
+            <strong id="hero-usd-htd" class="text-brandYellow font-bold">1 USD = 26.17 HTD</strong>
+          </div>
+          <div id="hero-volume-row"
+            class="hidden mt-2 pt-2 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-white/50">
+            <span id="label-bank-volume">BRH Banking FX Volume:</span>
+            <strong id="hero-bank-volume" class="text-white/80 font-bold"></strong>
           </div>
         </div>
 
@@ -251,11 +326,13 @@
 
     <!-- PROMINENT SPREAD HIGHLIGHT CARD (Core Economic Thesis) -->
     <section class="max-w-5xl mx-auto">
-      <div class="bg-gradient-to-r from-red-950/40 via-ink to-amber-950/30 border border-brandRed/30 rounded-2xl p-6 sm:p-8 relative overflow-hidden shadow-2xl">
+      <div
+        class="bg-gradient-to-r from-red-950/40 via-ink to-amber-950/30 border border-brandRed/30 rounded-2xl p-6 sm:p-8 relative overflow-hidden shadow-2xl">
         <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          
+
           <div class="space-y-2 max-w-2xl">
-            <div class="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-brandRed">
+            <div
+              class="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-brandRed">
               <i data-lucide="alert-triangle" class="w-4 h-4 text-brandRed shrink-0"></i>
               <span id="spread-alert-tag">Market Spread Disparity &amp; HTD Value</span>
             </div>
@@ -263,13 +340,19 @@
               Informal Cash Market Spread is ~4x Wider Than Commercial Banks
             </h2>
             <p id="spread-box-desc" class="text-xs sm:text-sm text-white/70 leading-relaxed">
-              Unbanked individuals exchanging cash in the informal market face an average spread of <strong id="spread-box-inf-htg" class="text-white">4.70 HTG</strong> (~<span id="spread-box-inf-pct">3.5%</span>), compared to <strong id="spread-box-bank-htg" class="text-white">1.17 HTG</strong> (~<span id="spread-box-bank-pct">0.9%</span>) at commercial banks. HTD's 3% reserve redemption window and 0% P2P settlement eliminate predatory street cash friction.
+              Unbanked individuals exchanging cash in the informal market face an average spread of <strong
+                id="spread-box-inf-htg" class="text-white">4.70 HTG</strong> (~<span
+                id="spread-box-inf-pct">3.5%</span>), compared to <strong id="spread-box-bank-htg"
+                class="text-white">1.17 HTG</strong> (~<span id="spread-box-bank-pct">0.9%</span>) at commercial banks.
+              HTD's 3% reserve redemption window and 0% P2P settlement eliminate predatory street cash friction.
             </p>
           </div>
 
           <!-- Spread Ratio Metric Box -->
-          <div class="shrink-0 w-full md:w-auto bg-black/60 border border-white/10 rounded-xl p-4 sm:p-5 text-center sm:text-right space-y-1">
-            <span class="text-[11px] font-mono text-white/50 uppercase tracking-wider block">Informal / Bank Spread Ratio</span>
+          <div
+            class="shrink-0 w-full md:w-auto bg-black/60 border border-white/10 rounded-xl p-4 sm:p-5 text-center sm:text-right space-y-1">
+            <span class="text-[11px] font-mono text-white/50 uppercase tracking-wider block">Informal / Bank Spread
+              Ratio</span>
             <div id="spread-ratio-badge" class="font-display font-black text-4xl text-brandYellow">4.0x</div>
             <span class="text-[11px] font-mono text-emerald-400 block">HTD Protocol Protections</span>
           </div>
@@ -288,7 +371,7 @@
 
     <!-- FINANCIAL TERMINAL RATES: DESKTOP TABLE & MOBILE STACKED CARDS -->
     <section class="max-w-5xl mx-auto space-y-6">
-      
+
       <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div>
           <h2 id="terminal-title" class="font-display font-black text-2xl text-white tracking-tight">
@@ -300,7 +383,8 @@
         </div>
 
         <!-- Last Updated Stamp -->
-        <div class="text-xs font-mono text-white/60 bg-white/5 border border-white/10 rounded-lg px-3 py-1.5 flex items-center gap-2">
+        <div
+          class="text-xs font-mono text-white/60 bg-white/5 border border-white/10 rounded-lg px-3 py-1.5 flex items-center gap-2">
           <i data-lucide="clock" class="w-3.5 h-3.5 text-brandYellow"></i>
           <span id="terminal-fetched-stamp">Updated: Today at 9:34 AM ET</span>
         </div>
@@ -326,7 +410,7 @@
             </tr>
           </thead>
           <tbody class="divide-y divide-white/5 text-white/90">
-            
+
             <!-- ROW 1: BRH REFERENCE RATE -->
             <tr class="hover:bg-white/5 transition-colors bg-white/[0.02]">
               <td class="py-4 px-6 font-sans font-bold flex items-center gap-2.5">
@@ -337,12 +421,15 @@
                 </div>
               </td>
               <td class="py-4 px-6">
-                <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold" id="td-ref-buy">
+                <span
+                  class="px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold"
+                  id="td-ref-buy">
                   130.4713 HTG
                 </span>
               </td>
               <td class="py-4 px-6">
-                <span class="px-2.5 py-1 rounded-md bg-red-500/10 border border-red-500/30 text-red-400 font-bold" id="td-ref-sell">
+                <span class="px-2.5 py-1 rounded-md bg-red-500/10 border border-red-500/30 text-red-400 font-bold"
+                  id="td-ref-sell">
                   130.4713 HTG
                 </span>
               </td>
@@ -361,12 +448,15 @@
                 <div class="text-[10px] font-mono text-white/40 uppercase">Regulated Banks</div>
               </td>
               <td class="py-4 px-6">
-                <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold" id="td-bank-buy">
+                <span
+                  class="px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold"
+                  id="td-bank-buy">
                   130.1854 HTG
                 </span>
               </td>
               <td class="py-4 px-6">
-                <span class="px-2.5 py-1 rounded-md bg-red-500/10 border border-red-500/30 text-red-400 font-bold" id="td-bank-sell">
+                <span class="px-2.5 py-1 rounded-md bg-red-500/10 border border-red-500/30 text-red-400 font-bold"
+                  id="td-bank-sell">
                   131.3579 HTG
                 </span>
               </td>
@@ -385,12 +475,15 @@
                 <div class="text-[10px] font-mono text-red-400/80 uppercase">Street Cash Operators</div>
               </td>
               <td class="py-4 px-6">
-                <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold" id="td-inf-buy">
+                <span
+                  class="px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold"
+                  id="td-inf-buy">
                   130.9000 HTG
                 </span>
               </td>
               <td class="py-4 px-6">
-                <span class="px-2.5 py-1 rounded-md bg-red-500/10 border border-red-500/30 text-red-400 font-bold" id="td-inf-sell">
+                <span class="px-2.5 py-1 rounded-md bg-red-500/10 border border-red-500/30 text-red-400 font-bold"
+                  id="td-inf-sell">
                   135.6000 HTG
                 </span>
               </td>
@@ -410,7 +503,8 @@
               </td>
               <td class="py-4 px-6 text-white/40">—</td>
               <td class="py-4 px-6">
-                <span class="px-2.5 py-1 rounded-md bg-red-500/10 border border-red-500/30 text-red-400 font-bold" id="td-aar-sell">
+                <span class="px-2.5 py-1 rounded-md bg-red-500/10 border border-red-500/30 text-red-400 font-bold"
+                  id="td-aar-sell">
                   131.3579 HTG
                 </span>
               </td>
@@ -426,7 +520,7 @@
 
       <!-- MOBILE RESPONSIVE STACKED CARDS (Visible on Mobile < 768px) -->
       <div class="block md:hidden space-y-4">
-        
+
         <!-- CARD 1: BRH REFERENCE -->
         <div class="bg-white/5 border border-white/10 rounded-xl p-5 space-y-3 font-mono text-xs">
           <div class="flex items-center justify-between">
@@ -537,40 +631,49 @@
             Real-world purchasing power for street commerce and remittances (5 HTG = 1 HTD)
           </p>
         </div>
-        <span class="text-xs font-mono text-brandYellow bg-brandYellow/10 border border-brandYellow/20 rounded-lg px-3 py-1.5">
+        <span
+          class="text-xs font-mono text-brandYellow bg-brandYellow/10 border border-brandYellow/20 rounded-lg px-3 py-1.5">
           1 HTD = 5 HTG (Fixed)
         </span>
       </div>
 
       <!-- CONVERSION TIERS GRID -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        
-        <div class="bg-white/5 border border-white/10 rounded-2xl p-5 font-mono space-y-2 hover:border-brandYellow/40 transition-colors">
+
+        <div
+          class="bg-white/5 border border-white/10 rounded-2xl p-5 font-mono space-y-2 hover:border-brandYellow/40 transition-colors">
           <span class="text-[11px] text-white/50 uppercase tracking-wider block">Base Unit</span>
           <div class="text-2xl font-display font-black text-brandYellow">1 HTD</div>
           <div class="text-sm text-white/80 font-bold">5.00 HTG</div>
-          <div class="text-xs text-emerald-400 font-bold pt-1 border-t border-white/10" id="tier-1-usd">≈ $0.0383 USD</div>
+          <div class="text-xs text-emerald-400 font-bold pt-1 border-t border-white/10" id="tier-1-usd">≈ $0.0383 USD
+          </div>
         </div>
 
-        <div class="bg-white/5 border border-white/10 rounded-2xl p-5 font-mono space-y-2 hover:border-brandYellow/40 transition-colors">
+        <div
+          class="bg-white/5 border border-white/10 rounded-2xl p-5 font-mono space-y-2 hover:border-brandYellow/40 transition-colors">
           <span class="text-[11px] text-white/50 uppercase tracking-wider block">Pocket Cash</span>
           <div class="text-2xl font-display font-black text-brandYellow">10 HTD</div>
           <div class="text-sm text-white/80 font-bold">50.00 HTG</div>
-          <div class="text-xs text-emerald-400 font-bold pt-1 border-t border-white/10" id="tier-10-usd">≈ $0.38 USD</div>
+          <div class="text-xs text-emerald-400 font-bold pt-1 border-t border-white/10" id="tier-10-usd">≈ $0.38 USD
+          </div>
         </div>
 
-        <div class="bg-white/5 border border-white/10 rounded-2xl p-5 font-mono space-y-2 hover:border-brandYellow/40 transition-colors">
+        <div
+          class="bg-white/5 border border-white/10 rounded-2xl p-5 font-mono space-y-2 hover:border-brandYellow/40 transition-colors">
           <span class="text-[11px] text-white/50 uppercase tracking-wider block">Grocery / Market</span>
           <div class="text-2xl font-display font-black text-brandYellow">100 HTD</div>
           <div class="text-sm text-white/80 font-bold">500.00 HTG</div>
-          <div class="text-xs text-emerald-400 font-bold pt-1 border-t border-white/10" id="tier-100-usd">≈ $3.83 USD</div>
+          <div class="text-xs text-emerald-400 font-bold pt-1 border-t border-white/10" id="tier-100-usd">≈ $3.83 USD
+          </div>
         </div>
 
-        <div class="bg-white/5 border border-white/10 rounded-2xl p-5 font-mono space-y-2 hover:border-brandYellow/40 transition-colors">
+        <div
+          class="bg-white/5 border border-white/10 rounded-2xl p-5 font-mono space-y-2 hover:border-brandYellow/40 transition-colors">
           <span class="text-[11px] text-white/50 uppercase tracking-wider block">Remittance / Rent</span>
           <div class="text-2xl font-display font-black text-brandYellow">1,000 HTD</div>
           <div class="text-sm text-white/80 font-bold">5,000.00 HTG</div>
-          <div class="text-xs text-emerald-400 font-bold pt-1 border-t border-white/10" id="tier-1000-usd">≈ $38.32 USD</div>
+          <div class="text-xs text-emerald-400 font-bold pt-1 border-t border-white/10" id="tier-1000-usd">≈ $38.32 USD
+          </div>
         </div>
 
       </div>
@@ -582,27 +685,33 @@
           <h3 id="calc-title" class="font-display font-bold text-base text-white">Live Rate Calculator</h3>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono text-xs">
-          
+
           <div class="space-y-1.5">
-            <label for="calc-input-htd" class="text-white/60 text-[11px] uppercase tracking-wider">Haitian Dollars (HTD)</label>
+            <label for="calc-input-htd" class="text-white/60 text-[11px] uppercase tracking-wider">Haitian Dollars
+              (HTD)</label>
             <div class="relative">
-              <input type="number" id="calc-input-htd" value="100" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white font-bold text-sm focus:outline-none focus:border-brandYellow">
+              <input type="number" id="calc-input-htd" value="100"
+                class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white font-bold text-sm focus:outline-none focus:border-brandYellow">
               <span class="absolute right-3 top-2.5 text-white/40">HTD</span>
             </div>
           </div>
 
           <div class="space-y-1.5">
-            <label for="calc-input-htg" class="text-white/60 text-[11px] uppercase tracking-wider">Gourdes (HTG = HTD &times; 5)</label>
+            <label for="calc-input-htg" class="text-white/60 text-[11px] uppercase tracking-wider">Gourdes (HTG = HTD
+              &times; 5)</label>
             <div class="relative">
-              <input type="number" id="calc-input-htg" value="500" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white font-bold text-sm focus:outline-none focus:border-brandYellow">
+              <input type="number" id="calc-input-htg" value="500"
+                class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white font-bold text-sm focus:outline-none focus:border-brandYellow">
               <span class="absolute right-3 top-2.5 text-white/40">HTG</span>
             </div>
           </div>
 
           <div class="space-y-1.5">
-            <label for="calc-input-usd" class="text-white/60 text-[11px] uppercase tracking-wider">US Dollars (USD at BRH Rate)</label>
+            <label for="calc-input-usd" class="text-white/60 text-[11px] uppercase tracking-wider">US Dollars (USD at
+              BRH Rate)</label>
             <div class="relative">
-              <input type="number" id="calc-input-usd" value="3.83" step="0.01" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-emerald-400 font-bold text-sm focus:outline-none focus:border-emerald-400">
+              <input type="number" id="calc-input-usd" value="3.83" step="0.01"
+                class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-emerald-400 font-bold text-sm focus:outline-none focus:border-emerald-400">
               <span class="absolute right-3 top-2.5 text-white/40">USD</span>
             </div>
           </div>
@@ -618,7 +727,8 @@
         <div class="space-y-1">
           <div class="flex items-center gap-2">
             <i data-lucide="shield-check" class="w-5 h-5 text-emerald-400"></i>
-            <h3 id="sources-title" class="font-display font-bold text-base text-white">Official Data Provenance &amp; Verification</h3>
+            <h3 id="sources-title" class="font-display font-bold text-base text-white">Official Data Provenance &amp;
+              Verification</h3>
           </div>
           <p id="sources-desc" class="text-xs text-white/60">
             Rates are updated each morning directly from Banque de la République d'Haïti public publications.
@@ -626,10 +736,59 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
-          <a href="https://www.brh.ht/taux-du-jour/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold transition-colors">
+          <a href="https://www.brh.ht/taux-du-jour/" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold transition-colors">
             <span>brh.ht/taux-du-jour</span>
             <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
           </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 30-DAY BRH TREND CHART (Powered by /htd-quote-history.json) -->
+    <section id="history-chart-section" class="max-w-5xl mx-auto hidden">
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-5 sm:p-7 space-y-5 shadow-2xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 id="chart-title" class="font-display font-black text-xl sm:text-2xl text-white tracking-tight">
+              30-Day BRH Exchange Rate Trend
+            </h2>
+            <p id="chart-subtitle" class="text-xs text-white/50 font-mono mt-0.5">
+              Daily BRH reference vs. banking &amp; informal sell rates (HTG per USD)
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-[11px] font-mono">
+            <span class="inline-flex items-center gap-1.5 text-emerald-400">
+              <span class="w-2.5 h-0.5 bg-emerald-400 inline-block"></span>
+              <span id="legend-ref">Reference</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-brandYellow">
+              <span class="w-2.5 h-0.5 bg-brandYellow inline-block"></span>
+              <span id="legend-bank">Banking</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-brandRed">
+              <span class="w-2.5 h-0.5 bg-brandRed inline-block"></span>
+              <span id="legend-inf">Informal</span>
+            </span>
+          </div>
+        </div>
+
+        <div id="history-svg-wrap" class="w-full overflow-hidden rounded-xl bg-black/40 border border-white/10 p-3">
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 sm:gap-4 text-center font-mono">
+          <div class="bg-black/40 border border-white/10 rounded-xl p-2.5 sm:p-3">
+            <span id="stat-low-label" class="text-[10px] uppercase text-white/40 block">30d Ref Low</span>
+            <strong id="stat-ref-low" class="text-xs sm:text-sm text-white font-bold">—</strong>
+          </div>
+          <div class="bg-black/40 border border-white/10 rounded-xl p-2.5 sm:p-3">
+            <span id="stat-high-label" class="text-[10px] uppercase text-white/40 block">30d Ref High</span>
+            <strong id="stat-ref-high" class="text-xs sm:text-sm text-white font-bold">—</strong>
+          </div>
+          <div class="bg-black/40 border border-white/10 rounded-xl p-2.5 sm:p-3">
+            <span id="stat-delta-label" class="text-[10px] uppercase text-white/40 block">30d Change</span>
+            <strong id="stat-ref-delta" class="text-xs sm:text-sm text-emerald-400 font-bold">—</strong>
+          </div>
         </div>
       </div>
     </section>
@@ -641,7 +800,10 @@
         <span id="disclaimer-header">Legal Disclaimer &amp; Regulatory Notice</span>
       </div>
       <p id="disclaimer-text" class="text-xs text-white/50 leading-relaxed max-w-4xl">
-        Foreign exchange data is compiled directly from the Banque de la République d'Haïti (BRH) daily publications for informational purposes only. Haitian Dollar Inc. is an SEC CIK-registered fintech issuer (CIK 0001906040) and is not affiliated with or endorsed by the BRH. HTD is a digital unit of account fixed to 5 HTG by protocol invariant. This does not constitute financial, investment, or banking advice.
+        Foreign exchange data is compiled directly from the Banque de la République d'Haïti (BRH) daily publications for
+        informational purposes only. Haitian Dollar Inc. is an SEC CIK-registered fintech issuer (CIK 0001906040) and is
+        not affiliated with or endorsed by the BRH. HTD is a digital unit of account fixed to 5 HTG by protocol
+        invariant. This does not constitute financial, investment, or banking advice.
       </p>
     </section>
 
@@ -671,44 +833,50 @@
         <div class="md:col-span-2">
           <p class="text-[11px] font-display font-bold uppercase tracking-wider text-brandYellow mb-3">Protocol</p>
           <ul class="text-xs space-y-2 text-white/70">
-            <li><a href="/htd.html" class="hover:text-white transition-colors">What is HTD</a></li>
+            <li><a href="/htd" class="hover:text-white transition-colors">What is HTD</a></li>
             <li><a href="/rates" class="text-brandYellow font-bold">BRH Daily Rates</a></li>
-            <li><a href="/merchants.html" class="hover:text-white transition-colors">Merchants</a></li>
-            <li><a href="/users.html" class="hover:text-white transition-colors">Users</a></li>
+            <li><a href="/merchants" class="hover:text-white transition-colors">Merchants</a></li>
+            <li><a href="/users" class="hover:text-white transition-colors">Users</a></li>
           </ul>
         </div>
 
         <div class="md:col-span-2">
           <p class="text-[11px] font-display font-bold uppercase tracking-wider text-brandYellow mb-3">Company</p>
           <ul class="text-xs space-y-2 text-white/70">
-            <li><a href="/about.html" class="hover:text-white transition-colors">About</a></li>
-            <li><a href="/investors.html" class="hover:text-white transition-colors">Investors</a></li>
-            <li><a href="/news.html" class="hover:text-white transition-colors">News</a></li>
-            <li><a href="/contact.html" class="hover:text-white transition-colors">Contact</a></li>
+            <li><a href="/about" class="hover:text-white transition-colors">About</a></li>
+            <li><a href="/investors" class="hover:text-white transition-colors">Investors</a></li>
+            <li><a href="/news" class="hover:text-white transition-colors">News</a></li>
+            <li><a href="/contact" class="hover:text-white transition-colors">Contact</a></li>
           </ul>
         </div>
 
         <div class="md:col-span-3">
           <p class="text-[11px] font-display font-bold uppercase tracking-wider text-brandYellow mb-3">Contact</p>
           <ul class="text-xs space-y-2 text-white/70 font-mono">
-            <li><a href="/contact.html" class="text-brandYellow hover:text-white transition-colors font-sans font-semibold">Online Contact Form &rarr;</a></li>
-            <li><a href="mailto:admin@haitiandollar.com" class="hover:text-white transition-colors">admin@haitiandollar.com</a></li>
-            <li><a href="mailto:legal@haitiandollar.com" class="hover:text-white transition-colors">legal@haitiandollar.com</a></li>
+            <li><a href="/contact"
+                class="text-brandYellow hover:text-white transition-colors font-sans font-semibold">Online Contact Form
+                &rarr;</a></li>
+            <li><a href="mailto:admin@haitiandollar.com"
+                class="hover:text-white transition-colors">admin@haitiandollar.com</a></li>
+            <li><a href="mailto:legal@haitiandollar.com"
+                class="hover:text-white transition-colors">legal@haitiandollar.com</a></li>
           </ul>
         </div>
       </div>
 
-      <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-[11px] text-white/40">
+      <div
+        class="border-t border-white/10 pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-[11px] text-white/40">
         <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <a href="/legal.html#privacy" class="hover:text-brandYellow transition-colors">Privacy Policy</a>
+          <a href="/legal#privacy" class="hover:text-brandYellow transition-colors">Privacy Policy</a>
           <span>·</span>
-          <a href="/legal.html#cookies" class="hover:text-brandYellow transition-colors">Cookie Policy</a>
+          <a href="/legal#cookies" class="hover:text-brandYellow transition-colors">Cookie Policy</a>
           <span>·</span>
-          <a href="/legal.html#terms" class="hover:text-brandYellow transition-colors">Terms of Service</a>
+          <a href="/legal#terms" class="hover:text-brandYellow transition-colors">Terms of Service</a>
           <span>·</span>
-          <a href="/legal.html#reg-d" class="hover:text-brandYellow transition-colors">Offering &amp; Risk Disclosures</a>
+          <a href="/legal#reg-d" class="hover:text-brandYellow transition-colors">Offering &amp; Risk Disclosures</a>
           <span>·</span>
-          <a href="#" onclick="resetCookieConsent(); return false;" class="hover:text-brandYellow transition-colors">Cookie Settings</a>
+          <a href="#" onclick="resetCookieConsent(); return false;"
+            class="hover:text-brandYellow transition-colors">Cookie Settings</a>
         </div>
         <p>&copy; 2026 Haitian Dollar Inc. All rights reserved.</p>
       </div>
@@ -718,7 +886,7 @@
   <!-- CLIENT-SIDE SCRIPT: Live Data, Stale Fallback, Calculator & Accessible Language Toggle -->
   <script>
     let currentQuote = null;
-    
+
     // Language detection order: saved preference -> browser locale -> English default
     function detectInitialLanguage() {
       const saved = localStorage.getItem('htd_rates_lang');
@@ -740,6 +908,7 @@
         renderQuoteData();
         applyTranslations(currentLang);
         setupCalculator();
+        loadHistoryChart();
       } catch (err) {
         console.warn('Fallback to baseline rates:', err);
         // Stale Data Badge Fallback (Issue 5)
@@ -771,8 +940,30 @@
       document.getElementById('hero-ref-rate').textContent = `1 USD = ${ref.toFixed(4)} HTG`;
       document.getElementById('hero-htd-usd').textContent = `$${htdUsd.toFixed(4)}`;
       document.getElementById('hero-usd-htd').textContent = `1 USD = ${usdHtd.toFixed(2)} HTD`;
-      document.getElementById('display-date-badge').textContent = currentQuote.date || 'Today';
+      document.getElementById('display-date-badge').textContent = currentQuote.brhDateLabel || currentQuote.date || 'Today';
       document.getElementById('terminal-fetched-stamp').textContent = `Updated: ${currentQuote.fetchedAtET || currentQuote.date}`;
+
+      // Daily Change Badge & Commercial Banking Volume
+      const dayChange = currentQuote.reference?.dayChangePct;
+      const dayChangeEl = document.getElementById('hero-day-change');
+      if (dayChangeEl && typeof dayChange === 'number' && Number.isFinite(dayChange)) {
+        const sign = dayChange > 0 ? '+' : '';
+        dayChangeEl.textContent = `${sign}${dayChange.toFixed(2)}% d/d`;
+        dayChangeEl.classList.remove('hidden');
+        dayChangeEl.className = dayChange > 0
+          ? 'px-2 py-0.5 rounded bg-red-500/15 text-red-300 font-mono text-[10px] font-bold'
+          : 'px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono text-[10px] font-bold';
+      }
+
+      const volBuy = currentQuote.bankingVolumeUsd?.buy;
+      const volSell = currentQuote.bankingVolumeUsd?.sell;
+      const volRow = document.getElementById('hero-volume-row');
+      const volEl = document.getElementById('hero-bank-volume');
+      if (volRow && volEl && typeof volBuy === 'number' && typeof volSell === 'number') {
+        const totalM = ((volBuy + volSell) / 1e6).toFixed(1);
+        volEl.textContent = `$${totalM}M USD`;
+        volRow.classList.remove('hidden');
+      }
 
       // Spread Highlight Box
       const infSpread = currentQuote.informal?.spread || 4.7000;
@@ -834,11 +1025,92 @@
       document.getElementById('tier-100-usd').textContent = `≈ $${(500.0 / ref).toFixed(2)} USD`;
       document.getElementById('tier-1000-usd').textContent = `≈ $${(5000.0 / ref).toFixed(2)} USD`;
 
-      // Freshness Dot
-      const isFresh = currentQuote.liveScraped !== false;
+      // Freshness Dot (respects weekend/holiday bulletin status.isFresh)
+      const isFresh = currentQuote.status?.isFresh !== undefined
+        ? Boolean(currentQuote.status.isFresh)
+        : currentQuote.liveScraped !== false;
       const dotEl = document.getElementById('freshness-dot');
       if (dotEl) {
-        dotEl.className = isFresh ? 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0' : 'w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0';
+        dotEl.className = isFresh
+          ? 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0'
+          : 'w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0';
+      }
+    }
+
+    async function loadHistoryChart() {
+      try {
+        const res = await fetch('/htd-quote-history.json');
+        if (!res.ok) return;
+        const raw = await res.json();
+        if (!Array.isArray(raw) || raw.length < 2) return;
+
+        const slice = raw.slice(-30);
+        const refs = slice.map(d => Number(d.reference)).filter(Number.isFinite);
+        const banks = slice.map(d => Number(d.banking?.sell)).filter(Number.isFinite);
+        const infs = slice.map(d => Number(d.informal?.sell)).filter(Number.isFinite);
+        if (refs.length < 2) return;
+
+        const allVals = [...refs, ...banks, ...infs];
+        const minV = Math.floor((Math.min(...allVals) - 0.5) * 2) / 2;
+        const maxV = Math.ceil((Math.max(...allVals) + 0.5) * 2) / 2;
+        const range = Math.max(maxV - minV, 1);
+
+        const W = 640, H = 180, padL = 46, padR = 14, padT = 14, padB = 26;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+        const xFor = (i) => padL + (i / (slice.length - 1)) * plotW;
+        const yFor = (v) => padT + (1 - (v - minV) / range) * plotH;
+
+        const toPath = (getter) => slice
+          .map((d, i) => {
+            const v = Number(getter(d));
+            return Number.isFinite(v) ? `${i === 0 ? 'M' : 'L'}${xFor(i).toFixed(1)},${yFor(v).toFixed(1)}` : '';
+          })
+          .filter(Boolean)
+          .join(' ');
+
+        const refPath = toPath(d => d.reference);
+        const bankPath = toPath(d => d.banking?.sell);
+        const infPath = toPath(d => d.informal?.sell);
+
+        const midV = (minV + maxV) / 2;
+        const firstDate = slice[0].date || '';
+        const midDate = slice[Math.floor(slice.length / 2)].date || '';
+        const lastDate = slice[slice.length - 1].date || '';
+
+        const svg = `
+          <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="30-day BRH exchange rate trend">
+            <line x1="${padL}" y1="${yFor(maxV).toFixed(1)}" x2="${W - padR}" y2="${yFor(maxV).toFixed(1)}" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+            <line x1="${padL}" y1="${yFor(midV).toFixed(1)}" x2="${W - padR}" y2="${yFor(midV).toFixed(1)}" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+            <line x1="${padL}" y1="${yFor(minV).toFixed(1)}" x2="${W - padR}" y2="${yFor(minV).toFixed(1)}" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+            <text x="${padL - 6}" y="${(yFor(maxV) + 3).toFixed(1)}" fill="rgba(255,255,255,0.45)" font-size="9" font-family="monospace" text-anchor="end">${maxV.toFixed(1)}</text>
+            <text x="${padL - 6}" y="${(yFor(midV) + 3).toFixed(1)}" fill="rgba(255,255,255,0.45)" font-size="9" font-family="monospace" text-anchor="end">${midV.toFixed(1)}</text>
+            <text x="${padL - 6}" y="${(yFor(minV) + 3).toFixed(1)}" fill="rgba(255,255,255,0.45)" font-size="9" font-family="monospace" text-anchor="end">${minV.toFixed(1)}</text>
+            ${infPath ? `<path d="${infPath}" fill="none" stroke="#E03131" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />` : ''}
+            ${bankPath ? `<path d="${bankPath}" fill="none" stroke="#FCC419" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />` : ''}
+            <path d="${refPath}" fill="none" stroke="#34D399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            <text x="${padL}" y="${H - 6}" fill="rgba(255,255,255,0.45)" font-size="9" font-family="monospace" text-anchor="start">${firstDate}</text>
+            <text x="${(padL + plotW / 2).toFixed(1)}" y="${H - 6}" fill="rgba(255,255,255,0.45)" font-size="9" font-family="monospace" text-anchor="middle">${midDate}</text>
+            <text x="${W - padR}" y="${H - 6}" fill="rgba(255,255,255,0.45)" font-size="9" font-family="monospace" text-anchor="end">${lastDate}</text>
+          </svg>
+        `;
+
+        document.getElementById('history-svg-wrap').innerHTML = svg;
+        const refMin = Math.min(...refs);
+        const refMax = Math.max(...refs);
+        const refDelta = refs[refs.length - 1] - refs[0];
+        const refDeltaPct = (refDelta / refs[0]) * 100;
+        document.getElementById('stat-ref-low').textContent = `${refMin.toFixed(2)} HTG`;
+        document.getElementById('stat-ref-high').textContent = `${refMax.toFixed(2)} HTG`;
+        const deltaEl = document.getElementById('stat-ref-delta');
+        const sign = refDelta >= 0 ? '+' : '';
+        deltaEl.textContent = `${sign}${refDelta.toFixed(2)} (${sign}${refDeltaPct.toFixed(2)}%)`;
+        deltaEl.className = refDelta > 0
+          ? 'text-xs sm:text-sm text-red-400 font-bold'
+          : 'text-xs sm:text-sm text-emerald-400 font-bold';
+        document.getElementById('history-chart-section').classList.remove('hidden');
+      } catch (e) {
+        console.debug('History chart unavailable:', e);
       }
     }
 
@@ -881,7 +1153,7 @@
       document.getElementById('label-implied-title').textContent = t.impliedValueTitle;
 
       document.getElementById('freshness-label').textContent = currentQuote.status?.labels?.[lang] || (lang === 'ht' ? 'Piblikasyon BRH an Dirèk' : 'Live BRH Publication');
-      
+
       document.getElementById('spread-tooltip-text').textContent = t.spreadTooltip;
       document.getElementById('conv-title').textContent = t.conversionTitle;
       document.getElementById('conv-subtitle').textContent = t.conversionSubtitle;
@@ -897,6 +1169,22 @@
       document.getElementById('row-bank-name').textContent = t.bankingMarket;
       document.getElementById('row-inf-name').textContent = t.informalMarket;
       document.getElementById('row-aar-name').textContent = t.aar;
+
+      // Trend chart & volume bilingual labels
+      const chartTitle = document.getElementById('chart-title');
+      if (chartTitle) {
+        chartTitle.textContent = lang === 'ht' ? 'Tandans To Echanj BRH sou 30 Jou' : '30-Day BRH Exchange Rate Trend';
+      }
+      const chartSub = document.getElementById('chart-subtitle');
+      if (chartSub) {
+        chartSub.textContent = lang === 'ht'
+          ? 'To referans BRH konpare ak vann bank ak mache enfòmèl (HTG pou 1 USD)'
+          : 'Daily BRH reference vs. banking & informal sell rates (HTG per USD)';
+      }
+      const volLabel = document.getElementById('label-bank-volume');
+      if (volLabel) {
+        volLabel.textContent = lang === 'ht' ? 'Volim Tranzaksyon Bank BRH:' : 'BRH Banking FX Volume:';
+      }
 
       if (lang === 'ht') {
         document.getElementById('spread-alert-tag').textContent = 'Disparite Ekara nan Mache a & Valè HTD';
@@ -978,13 +1266,9 @@
   </script>
 
   <!-- COOKIE CONSENT BANNER — Compact -->
-  <div 
-    id="cookie-consent-banner" 
+  <div id="cookie-consent-banner"
     class="hidden fixed bottom-0 left-0 right-0 z-[100] bg-white border-t border-borderGray shadow-[0_-4px_20px_rgba(0,0,0,0.08)] transition-transform duration-300 transform translate-y-full text-ink"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="cookie-title"
-  >
+    role="dialog" aria-modal="true" aria-labelledby="cookie-title">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4">
       <div class="flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-6">
 
@@ -993,7 +1277,7 @@
           <p class="text-xs sm:text-sm text-ink/80 leading-snug">
             <strong class="font-display font-bold text-ink">We use cookies.</strong>
             Essential cookies keep the site working. Analytics cookies help us understand usage. Read our
-            <a href="/legal.html#cookies" class="underline text-brandRed hover:text-ink font-medium">Cookie Policy</a>.
+            <a href="/legal#cookies" class="underline text-brandRed hover:text-ink font-medium">Cookie Policy</a>.
           </p>
         </div>
 
@@ -1011,10 +1295,12 @@
 
         <!-- Right: Buttons -->
         <div class="flex items-center gap-2 flex-shrink-0">
-          <button type="button" id="btn-reject-all" class="px-3 py-2 rounded-lg border border-borderGray bg-white text-ink font-display font-bold text-xs hover:border-ink transition-colors whitespace-nowrap">
+          <button type="button" id="btn-reject-all"
+            class="px-3 py-2 rounded-lg border border-borderGray bg-white text-ink font-display font-bold text-xs hover:border-ink transition-colors whitespace-nowrap">
             Reject
           </button>
-          <button type="button" id="btn-allow-analytics" class="px-4 py-2 rounded-lg bg-brandRed text-white font-display font-bold text-xs hover:bg-brandRed/90 transition-colors whitespace-nowrap">
+          <button type="button" id="btn-allow-analytics"
+            class="px-4 py-2 rounded-lg bg-brandRed text-white font-display font-bold text-xs hover:bg-brandRed/90 transition-colors whitespace-nowrap">
             Accept
           </button>
         </div>
@@ -1081,4 +1367,5 @@
     }
   </script>
 </body>
+
 </html>

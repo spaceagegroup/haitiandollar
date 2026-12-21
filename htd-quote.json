@@ -1,12 +1,16 @@
 {
   "date": "Dec 21, 2026",
   "day": "Monday",
-  "fetchedAtET": "Monday, Dec 21, 2026 at 7:20 AM ET",
+  "fetchedAtET": "Monday, Dec 21, 2026 at 6:33 PM ET",
+  "brhDate": "2026-12-21",
+  "brhDateLabel": "Dec 21, 2026",
   "source": "Banque de la République d'Haïti (BRH)",
   "sourceUrl": "https://www.brh.ht/taux-du-jour/",
-  "updatedAt": "2026-12-21T12:20:43.349Z",
+  "updatedAt": "2026-12-21T23:33:30.248Z",
   "liveScraped": true,
+  "fallbackFields": [],
   "lastTweetedDate": "Dec 21, 2026",
+  "lastTweetedBrhDate": null,
   "lastTweetId": "2134987428377112819",
   "status": {
     "isFresh": true,
@@ -22,7 +26,10 @@
     "usdInHtd": 26.17,
     "raw": 130.8622,
     "usdPerHtd": 0.0382,
-    "htdPerUsd": 26.17
+    "htdPerUsd": 26.17,
+    "dayChangePct": 0.05,
+    "weekChangePct": 0.07,
+    "yearChangePct": 0.07
   },
   "htdInvariant": {
     "peg": 5,
@@ -37,6 +44,7 @@
     "spread": 1.2398,
     "spreadPct": 0.94,
     "spreadPercent": 0.94,
+    "sellDayChangePct": 0.03,
     "htgPerUsd": 131.9102,
     "htdInUsd": 0.0379,
     "usdInHtd": 26.38
@@ -47,6 +55,7 @@
     "spread": 4.85,
     "spreadPct": 3.57,
     "spreadPercent": 3.57,
+    "sellDayChangePct": 0,
     "htgPerUsd": 136,
     "htdInUsd": 0.0368,
     "usdInHtd": 27.2
@@ -66,6 +75,10 @@
     "raw": 131.9102,
     "sell": 131.9102,
     "buy": null
+  },
+  "bankingVolumeUsd": {
+    "buy": 22031793.63,
+    "sell": 22097838.18
   },
   "spreadComparison": {
     "informalToBankingRatio": 3.9,
@@ -128,7 +141,7 @@
       "sell": "Sell",
       "spread": "Spread",
       "spreadNotice": "The informal cash market spread (4.85 HTG) is 3.9x wider than commercial banks.",
-      "spreadTooltip": "Spread = Difference between Buy and Sell. The informal market spread is 4x wider than commercial banks.",
+      "spreadTooltip": "Spread = Difference between Buy and Sell. Today the informal market spread is 3.9x wider than commercial banks.",
       "conversionTitle": "HTD Mental Math & Conversion Table",
       "conversionSubtitle": "Real-world purchasing power for street commerce and remittances (5 HTG = 1 HTD)",
       "showConversionTable": "Show conversion table",
@@ -154,7 +167,7 @@
       "sell": "Vann",
       "spread": "Ekara",
       "spreadNotice": "Ekara mache enfòmèl la (4.85 HTG) se 3.9 fwa pi laj pase bank komèsyal yo.",
-      "spreadTooltip": "Ekara = Diferans ant Achte ak Vann. Ekara mache enfòmèl la 4 fwa pi laj pase bank komèsyal yo.",
+      "spreadTooltip": "Ekara = Diferans ant Achte ak Vann. Jodi a ekara mache enfòmèl la 3.9 fwa pi laj pase bank komèsyal yo.",
       "conversionTitle": "Kalkil Rapid & Tab Konvèsyon HTD",
       "conversionSubtitle": "Pouvwa acha reyèl pou komès nan lari ak transfè lajan (5 HTG = 1 HTD)",
       "showConversionTable": "Gade tab konvèsyon an",
