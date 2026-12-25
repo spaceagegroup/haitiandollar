@@ -1,17 +1,17 @@
 {
-  "date": "Dec 24, 2026",
-  "day": "Thursday",
-  "fetchedAtET": "Thursday, Dec 24, 2026 at 7:27 AM ET",
-  "brhDate": "2026-12-24",
-  "brhDateLabel": "Dec 24, 2026",
+  "date": "Dec 25, 2026",
+  "day": "Friday",
+  "fetchedAtET": "Friday, Dec 25, 2026 at 12:06 PM ET",
+  "brhDate": "2026-12-25",
+  "brhDateLabel": "Dec 25, 2026",
   "source": "Banque de la République d'Haïti (BRH)",
   "sourceUrl": "https://www.brh.ht/taux-du-jour/",
-  "updatedAt": "2026-12-24T12:27:13.647Z",
+  "updatedAt": "2026-12-25T17:06:28.375Z",
   "liveScraped": true,
   "fallbackFields": [],
-  "lastTweetedDate": "Dec 24, 2026",
-  "lastTweetedBrhDate": "2026-12-24",
-  "lastTweetId": "2136076229404987525",
+  "lastTweetedDate": "Dec 25, 2026",
+  "lastTweetedBrhDate": "2026-12-25",
+  "lastTweetId": "2136508891387089347",
   "status": {
     "isFresh": true,
     "badge": "fresh",
@@ -21,33 +21,33 @@
     }
   },
   "reference": {
-    "htgPerUsd": 130.8138,
+    "htgPerUsd": 130.8687,
     "htdInUsd": 0.0382,
-    "usdInHtd": 26.16,
-    "raw": 130.8138,
+    "usdInHtd": 26.17,
+    "raw": 130.8687,
     "usdPerHtd": 0.0382,
-    "htdPerUsd": 26.16,
-    "dayChangePct": -0.02,
+    "htdPerUsd": 26.17,
+    "dayChangePct": 0.04,
     "weekChangePct": 0.05,
-    "yearChangePct": 0.11
+    "yearChangePct": 0.18
   },
   "htdInvariant": {
     "peg": 5,
     "htgPerHtd": 5,
     "htdPerHtg": 0.2,
     "usdPerHtd": 0.0382,
-    "htdPerUsd": 26.16
+    "htdPerUsd": 26.17
   },
   "banking": {
-    "buy": 130.5897,
-    "sell": 131.6978,
-    "spread": 1.1081,
-    "spreadPct": 0.84,
-    "spreadPercent": 0.84,
-    "sellDayChangePct": -0.04,
-    "htgPerUsd": 131.6978,
-    "htdInUsd": 0.038,
-    "usdInHtd": 26.34
+    "buy": 130.6811,
+    "sell": 131.7768,
+    "spread": 1.0957,
+    "spreadPct": 0.83,
+    "spreadPercent": 0.83,
+    "sellDayChangePct": 0.06,
+    "htgPerUsd": 131.7768,
+    "htdInUsd": 0.0379,
+    "usdInHtd": 26.36
   },
   "informal": {
     "buy": 131.15,
@@ -61,30 +61,30 @@
     "usdInHtd": 27.2
   },
   "aar": {
-    "htgPerUsd": 131.6978,
-    "htdInUsd": 0.038,
-    "usdInHtd": 26.34,
-    "raw": 131.6978,
-    "sell": 131.6978,
+    "htgPerUsd": 131.7768,
+    "htdInUsd": 0.0379,
+    "usdInHtd": 26.36,
+    "raw": 131.7768,
+    "sell": 131.7768,
     "buy": null
   },
   "tma": {
-    "htgPerUsd": 131.6978,
-    "htdInUsd": 0.038,
-    "usdInHtd": 26.34,
-    "raw": 131.6978,
-    "sell": 131.6978,
+    "htgPerUsd": 131.7768,
+    "htdInUsd": 0.0379,
+    "usdInHtd": 26.36,
+    "raw": 131.7768,
+    "sell": 131.7768,
     "buy": null
   },
   "bankingVolumeUsd": {
-    "buy": 25108712.08,
-    "sell": 25049778.67
+    "buy": 24401791.75,
+    "sell": 22890376.49
   },
   "spreadComparison": {
     "informalToBankingRatio": 4.4,
     "ratioLabel": "4.4x",
-    "bankingSpreadHtg": 1.1081,
-    "bankingSpreadPercent": 0.84,
+    "bankingSpreadHtg": 1.0957,
+    "bankingSpreadPercent": 0.83,
     "informalSpreadHtg": 4.85,
     "informalSpreadPercent": 3.57
   },
@@ -116,10 +116,10 @@
     {
       "htd": 1000,
       "htg": 5000,
-      "usd": 38.22,
+      "usd": 38.21,
       "htdLabel": "1,000 HTD",
       "htgLabel": "5,000 HTG",
-      "usdLabel": "$38.22 USD"
+      "usdLabel": "$38.21 USD"
     }
   ],
   "i18n": {
