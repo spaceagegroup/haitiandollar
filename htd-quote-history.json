@@ -1452,5 +1452,26 @@
       "spreadPct": 3.57
     },
     "spreadRatio": 4.4
+  },
+  {
+    "date": "Dec 26, 2026",
+    "brhDate": "2026-12-26",
+    "fetchedDate": "Dec 26, 2026",
+    "updatedAt": "2026-12-26T16:55:21.240Z",
+    "reference": 130.8687,
+    "usdPerHtd": 0.0382,
+    "banking": {
+      "buy": 130.6811,
+      "sell": 131.7768,
+      "spread": 1.0957,
+      "spreadPct": 0.83
+    },
+    "informal": {
+      "buy": 131.15,
+      "sell": 136,
+      "spread": 4.85,
+      "spreadPct": 3.57
+    },
+    "spreadRatio": 4.4
   }
 ]
